@@ -13,26 +13,21 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
 <!-- Start the catalogue and every module at once instead of one import after another. -->
-<link rel="preload" href="../../data/snapshot.json" as="fetch" crossorigin>
+<link rel="preload" href="../../data/snapshot.js" as="script">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Header, footer, cart drawer and quick view come from layout.js -->
-<main id="main">
-  <div class="pagehead">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><svg viewBox="0 0 24 24" class="i i--xs" aria-hidden="true"><use href="#i-right"/></svg><a href="shop.html">Shop</a><svg viewBox="0 0 24 24" class="i i--xs" aria-hidden="true"><use href="#i-right"/></svg><span aria-current="page">Compare</span></nav>
-      <h1 id="title">Compare products <small id="count"></small></h1>
-    </div>
-  </div>
-  <div class="wrap cmp" id="cmp"></div>
-</main>
+<!-- Sheet, header, footer, cart drawer and quick view come from layout.js -->
+<main id="main"><div id="cmp"></div></main>
 
 <script defer src="../../shared/loader.js"></script>
 <script defer src="../../shared/store.js"></script>
-<script defer src="../../data/product-details.js"></script>
 <script defer src="../../shared/cart.js"></script>
+<script defer src="features.js"></script>
+<script defer src="pdx.js"></script>
+<script defer src="cartx.js"></script>
 <script defer src="components.js"></script>
+<script defer src="finder.js"></script>
 <script defer src="layout.js"></script>
 <script defer src="compare.js"></script>
 <script defer src="../../shared/theme.js"></script>

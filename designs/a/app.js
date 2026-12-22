@@ -33,7 +33,7 @@ $('#heroSlides').innerHTML = HERO.map((h, i) => `<div class="slide ${i ? '' : 'i
   <div class="wrap slide__in">
     <div class="slide__text">
       <p class="eyebrow">${esc(h.eyebrow)}</p>
-      <h1><b>${esc(h.bold)}</b>${esc(h.light)}</h1>
+      <${i ? 'h2 class="slide__h"' : 'h1'}><b>${esc(h.bold)}</b>${esc(h.light)}</${i ? 'h2' : 'h1'}>
       <p class="slide__from">Starting at</p>
       <p class="slide__price">${sk('', 'sk--price')}</p>
       <a class="btn btn--white" href="shop.html">Shop Now ${icon('right', 'i--xs')}</a>
@@ -93,6 +93,17 @@ go(0);
 
 // ---- Category strip ----
 $('#catRow').innerHTML = cats.map((c, i) => `<a class="cat ${i === 1 ? 'is-hot' : ''}" href="${shopUrl({ cat: c.slug })}"><span>${icon(CAT_ICONS[c.slug] || 'box')}</span>${esc(c.name)}</a>`).join('');
+
+// ---- Help tiles, brands, business and installment panels (no catalogue data needed beyond brands) ----
+$('#svc').innerHTML = [['pin', 'Track your order', 'Order number and email', 'account.html#track'], ['pin', 'Find a branch', 'Addresses, hours and phone', 'branches.html'], ['chat', 'Request a quote', 'For business and bulk orders', 'help.html#quote'], ['shield', 'Warranty and returns', 'How cover works', 'help.html#warranty']]
+  .map(([i, t, s, href]) => `<a class="svc__c" href="${href}"><span>${icon(i)}</span><b>${t}</b><small>${s}</small>${icon('arrow')}</a>`).join('');
+$('#brandRow').innerHTML = [...store.brands].sort((a, b) => b.count - a.count).slice(0, 14).map(b => `<a href="${shopUrl({ brand: b.slug })}">${esc(b.name)}<small>${b.count}</small></a>`).join('');
+$('#duo').innerHTML = `<div class="duo__b duo__b--dark"><span class="badge badge--lg">For business</span><h2>POS, photocopiers and displays for your office or shop</h2>
+    <p>Get a quote for billing systems, kiosks, photocopiers and interactive displays.</p>
+    <div class="duo__l"><a class="btn btn--blue" href="help.html#quote">Request a quote ${icon('arrow')}</a><a class="btn btn--white" href="shop.html?cat=pos-products">See POS products</a></div></div>
+  <div class="duo__b duo__b--yellow"><span class="badge badge--lg">Pay later</span><h2>Installments and card offers</h2>
+    <p>Spread the cost of bigger purchases. Plans and partner banks will be announced here.</p>
+    <div class="duo__l"><a class="btn btn--blue" href="offers.html">See offers ${icon('arrow')}</a><a class="btn btn--white" href="toner.html">Find ink or toner</a></div></div>`;
 
 // ---- Promo tiles and banners ----
 $('#promos').innerHTML = PROMOS.map(b => { const p = byId.get(b.id); return p ? `<a class="promo" href="${productUrl(p)}">

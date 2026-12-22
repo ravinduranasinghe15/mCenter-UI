@@ -13,7 +13,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
 <!-- Start the catalogue and every module at once instead of one import after another. -->
-<link rel="preload" href="../../data/snapshot.json" as="fetch" crossorigin>
+<link rel="preload" href="../../data/snapshot.js" as="script">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,6 +35,8 @@
     <button class="rbtn rbtn--blue" type="button" data-scroll="#catRow" data-dir="1" aria-label="Next categories"><svg viewBox="0 0 24 24" class="i"><use href="#i-right"/></svg></button>
   </section>
 
+  <section class="wrap block" aria-label="How can we help"><div class="svc" id="svc"></div></section>
+
   <section class="wrap promos" id="promos"></section>
 
   <section class="wrap block" id="deals">
@@ -51,6 +53,10 @@
 
   <section class="wrap banners" id="banners"></section>
 
+  <section class="wrap block" aria-label="Shop by brand"><div class="block__head"><h2>Shop by Brand</h2><a class="textlink" href="brands.html">View all brands</a></div><div class="brandrow" id="brandRow"></div></section>
+
+  <section class="wrap block" aria-label="For business and installments"><div class="duo" id="duo"></div></section>
+
   <section class="wrap block">
     <div class="block__head">
       <h2>Trending This Week</h2>
@@ -66,7 +72,11 @@
 <script defer src="../../shared/store.js"></script>
 <script defer src="../../shared/autoplay.js"></script>
 <script defer src="../../shared/cart.js"></script>
+<script defer src="features.js"></script>
+<script defer src="pdx.js"></script>
+<script defer src="cartx.js"></script>
 <script defer src="components.js"></script>
+<script defer src="finder.js"></script>
 <script defer src="layout.js"></script>
 <script defer src="app.js"></script>
 <script defer src="../../shared/theme.js"></script>

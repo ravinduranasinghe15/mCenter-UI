@@ -313,7 +313,7 @@ function bundleSection() {
   const total = all.reduce((a, x) => a + x.price, 0);
   return `<section class="sec sec--pd bundle" id="bundle"><div class="sec__head"><h2>${esc(b.title)}</h2></div>
     <div class="bundle__row">${all.map((x, i) => `<label class="bundle__it ${i ? '' : 'is-fixed'}"><input type="checkbox" data-bid="${x.id}" checked ${i ? '' : 'disabled'}><i class="box">${icon('check')}</i>
-      <a href="${i ? `product.html?id=${x.id}` : '#'}" class="bundle__img t-${TINTS[i % TINTS.length]}"><img src="${img(x.image)}" alt=""></a>
+      <a href="${i ? `product.html?id=${x.id}` : '#'}" class="bundle__img t-${TINTS[i % TINTS.length]}" tabindex="-1" aria-hidden="true"><img src="${img(x.image)}" alt=""></a>
       <span><small>${i ? 'Add' : 'This item'}</small>${esc(x.title)}<b>${rs(x.price)}</b></span></label>`).join('<span class="bundle__plus" aria-hidden="true">+</span>')}
       <div class="bundle__tot"><span>Total for <b id="bCount">${all.length}</b> items</span><b id="bTotal">${rs(total)}</b><button type="button" class="btn btn--blue" id="bAdd">${icon('cart')}Add selected to cart</button></div></div>
     ${b.note ? `<p class="fnote">${esc(b.note)}</p>` : ''}</section>`;

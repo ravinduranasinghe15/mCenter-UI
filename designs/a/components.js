@@ -1,10 +1,17 @@
-__mc.def('designs/a/components.js', ["shared/store.js"], async function (__import, __meta) { 'use strict';
-// Design A building blocks shared by every page.
+__mc.def('designs/a/components.js', ["shared/store.js","designs/a/features.js"], async function (__import, __meta) { 'use strict';
+// Design A building blocks shared by every page: dense retail cards, square controls, blue and navy.
 const { rs, discountPct, saving, img, esc } = __import('shared/store.js');
+const { wish, compare, cardFacts } = __import('designs/a/features.js');
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const icon = (id, cls = '') => `<svg viewBox="0 0 24 24" class="i ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+
+// Two icon sets share one `icon()`: the original A sprite (#i-*) and the stroke set the new pages use (#b-*).
+const B_ICONS = new Set(['search', 'percent', 'basket', 'cart', 'eye', 'arrow', 'go', 'left', 'right', 'chev', 'close', 'plus', 'minus', 'trash', 'check', 'menu', 'filter', 'truck', 'shield', 'chat', 'pin', 'ext', 'compass', 'compare', 'user', 'phone', 'grid', 'list', 'star', 'share', 'heart']);
+const A_ONLY = new Set(['bag', 'bolt', 'home', 'laptop', 'printer', 'monitor', 'mouse', 'toner', 'ac', 'pos', 'copier', 'board', 'tv', 'box']);
+const icon = (id, cls = '') => A_ONLY.has(id) || !B_ICONS.has(id)
+  ? `<svg viewBox="0 0 24 24" class="i ${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`
+  : `<svg viewBox="0 0 24 24" class="ic ${cls}" aria-hidden="true"><use href="#b-${id}"/></svg>`;
 
 const productUrl = (p) => `product.html?id=${p.id}`;
 const shopUrl = (params = {}) => {
@@ -13,15 +20,29 @@ const shopUrl = (params = {}) => {
 };
 const canBuy = (p) => p.in_stock && p.price != null;
 
-function badge(p) {
+// Kept so the pages share one API with the other designs; design A keeps its photo wells white.
+const TINTS = ['mist'];
+
+function badge(p, label) {
   const pct = discountPct(p);
-  return pct ? `<span class="badge">-${pct}%</span>` : p.tags.includes('NEW') ? `<span class="badge badge--new">New</span>` : '';
+  const text = label || (pct ? `-${pct}%` : p.tags.includes('NEW') ? 'New' : '');
+  return text ? `<span class="badge ${!pct && !label ? 'badge--new' : ''}">${esc(text)}</span>` : '';
+}
+const tag = badge;
+
+function price(p, cls = 'price') {
+  return `<div class="${cls}"><b>${rs(p.price)}</b>${p.price_before ? `<s>${rs(p.price_before)}</s>` : ''}</div>`;
 }
 
-const stock = (p) => `<span class="stock ${p.in_stock ? '' : 'stock--out'}">${p.in_stock ? 'In stock' : esc(p.stock_label || 'Out of stock')}</span>`;
+// "In stock", "Out of stock" or the site's own label ("To be arrived").
+function stockLine(p) {
+  const label = p.in_stock ? 'In stock' : /arriv/i.test(p.stock_label || '') ? 'To be arrived' : 'Out of stock';
+  return `<span class="stock stock--sm ${p.in_stock ? '' : 'stock--out'}">${label}</span>`;
+}
+const stock = stockLine;
 
 function addButton(p, cls = 'card__add') {
-  return `<button class="${cls}" type="button" data-add="${p.id}" ${canBuy(p) ? '' : 'disabled'}>${icon('cart')}<span>${canBuy(p) ? 'Add to cart' : 'Out of stock'}</span></button>`;
+  return `<button class="${cls}" type="button" data-add="${p.id}" ${canBuy(p) ? '' : 'disabled'} aria-label="${canBuy(p) ? 'Add to cart' : 'Out of stock'}: ${esc(p.title)}">${icon('cart')}<span>${canBuy(p) ? 'Add to cart' : 'Out of stock'}</span></button>`;
 }
 
 function stepper(value = 1, id = '') {
@@ -31,109 +52,51 @@ function stepper(value = 1, id = '') {
     <button type="button" data-step="1" aria-label="Increase quantity">${icon('plus')}</button></div>`;
 }
 
-// Product card. layout: 'grid' (default) or 'list'. deal: adds savings bar.
-function card(p, { deal = false, layout = 'grid' } = {}) {
-  const pct = discountPct(p);
+// Product card: category, title, photo with quick view and add to cart, key facts, price, stock, then
+// the wish list and compare toggles. `deal` adds the savings bar (home deals row).
+function card(p, { deal = false, label = '' } = {}) {
   const href = productUrl(p);
-  const list = layout === 'list';
-  return `<article class="card ${list ? 'card--list' : ''}" data-id="${p.id}">
+  const pct = discountPct(p);
+  const w = wish.has(p.id), c = compare.has(p.id);
+  const facts = cardFacts(p);
+  return `<article class="card" data-id="${p.id}">
     <a class="card__cat" href="${shopUrl({ q: p.type })}">${esc(p.type || 'mCentre')}</a>
     <a class="card__title" href="${href}" title="${esc(p.title)}">${esc(p.title)}</a>
-    ${list && p.long_title && p.long_title !== p.title ? `<p class="card__sub">${esc(p.long_title)}</p>` : ''}
-    <div class="card__media">${badge(p)}
-      <a href="${href}" tabindex="-1"><img loading="lazy" src="${img(p.image)}" alt="${esc(p.long_title || p.title)}"></a>
+    <div class="card__media">${badge(p, label)}
+      <a href="${href}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="${img(p.image)}" alt=""></a>
       <button class="card__qv" type="button" data-qv="${p.id}" aria-label="Quick view: ${esc(p.title)}">${icon('eye')}</button>
-      ${list ? '' : addButton(p)}
+      ${addButton(p)}
     </div>
-    ${list ? '<div class="card__side">' : ''}
+    ${facts.length ? `<ul class="card__facts" aria-label="Key facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
     <div class="card__foot">
       <div class="card__price">${p.price_before ? `<s>${rs(p.price_before)}</s>` : '<s>&nbsp;</s>'}<b>${rs(p.price)}</b></div>
-      ${stock(p)}
+      ${stockLine(p)}
     </div>
-    ${list && pct ? `<p class="card__save">You save <b>${rs(saving(p))}</b></p>` : ''}
-    ${compareCheck(p)}
-    ${deal ? `<div class="card__bar"><i style="width:${Math.min(100, pct * 3)}%"></i></div><div class="card__save">You save: <b>${rs(saving(p))}</b></div>` : ''}
-    ${list ? `<div class="card__actions">${addButton(p, 'btn btn--blue btn--sm')}<a class="btn btn--line btn--sm" href="${href}">View details</a></div></div>` : ''}
+    <div class="card__tools">
+      <button type="button" class="ctool ${w ? 'is-on' : ''}" data-wish="${p.id}" aria-pressed="${w}" aria-label="${w ? 'Remove from wish list' : 'Add to wish list'}: ${esc(p.title)}">${icon('heart')}<span>Wish list</span></button>
+      <button type="button" class="ctool ${c ? 'is-on' : ''}" data-compare="${p.id}" aria-pressed="${c}" aria-label="${c ? 'Remove from compare' : 'Add to compare'}: ${esc(p.title)}">${icon('compare')}<span>Compare</span></button>
+    </div>
+    ${deal && pct ? `<div class="card__bar"><i style="width:${Math.min(100, pct * 3)}%"></i></div><div class="card__save">You save: <b>${rs(saving(p))}</b></div>` : ''}
   </article>`;
 }
 
-// ---------- Loading placeholders (drawn before snapshot.json arrives) ----------
-// Same boxes as the real pieces (card, promo tile), so nothing jumps when the data replaces them.
+// ---------- loading placeholders (drawn before snapshot.json arrives) ----------
 const sk = (w = '', cls = '') => `<i class="sk ${cls}"${w ? ` style="width:${w}"` : ''}></i>`;
-function skCard({ deal = false, layout = 'grid' } = {}) {
-  const list = layout === 'list';
-  return `<article class="card card--sk ${list ? 'card--list' : ''}" aria-hidden="true">
+const skText = (w, cls = '', tag = 'span') => `<${tag} class="skt ${cls}" style="width:${w}" aria-hidden="true">&nbsp;</${tag}>`;
+function skCard({ deal = false } = {}) {
+  return `<article class="card card--sk" aria-hidden="true">
     <span class="card__cat">${sk('46%')}</span>
     <span class="card__title">${sk('94%')}${sk('62%')}</span>
-    ${list ? `<span class="card__sub">${sk('78%')}</span>` : ''}
-    <div class="card__media">${sk('', 'sk--media')}${list ? '' : sk('', 'card__add sk--add')}</div>
-    ${list ? '<div class="card__side">' : ''}
-    <div class="card__foot"><span class="card__price">${sk('76px', 'sk--price')}</span>${list ? '' : sk('40px', 'sk--stock')}</div>
-    ${list ? `<div class="card__actions">${sk('', 'sk--btn')}${sk('', 'sk--btn')}</div></div>` : `<span class="cmpcheck">${sk('70px')}</span>`}
+    <div class="card__media">${sk('', 'sk--media')}</div>
+    <div class="card__foot"><span class="card__price">${sk('76px', 'sk--price')}</span>${sk('40px', 'sk--stock')}</div>
+    <div class="card__tools">${sk('70px')}${sk('70px')}</div>
     ${deal ? `<div class="card__bar"></div><div class="card__save">${sk('58%')}</div>` : ''}
   </article>`;
 }
-const skCards = (n, opts) => Array.from({ length: n }, () => skCard(opts)).join('');
-// Promo tile placeholder; `cls` is promo--wide / promo--mini for the banner row.
+const skCards = (n, opts) => Array.from({ length: n }, () => skCard(typeof opts === 'object' ? opts : {})).join('');
 const skPromo = (cls = '') => `<div class="promo promo--sk ${cls}" aria-hidden="true">
   <div>${sk('30%', 'sk--eyebrow')}${sk('76%', 'sk--h')}${sk('54%')}${sk('', 'sk--btn')}</div>
   <span class="promo__ph">${sk('', 'sk--fill')}</span></div>`;
-
-// ---------- Product comparison (Design A signature feature) ----------
-// Up to COMPARE_MAX product ids, kept in localStorage (memory fallback when
-// storage is blocked). Every change fires `compare:change` on window, and
-// layout.js re-syncs all [data-compare] toggles, the header count and the tray.
-const COMPARE_MAX = 4;
-const CMP_KEY = 'mcentre-a-compare';
-let cmpMemory = [];
-const cmpRead = () => {
-  try { const v = JSON.parse(localStorage.getItem(CMP_KEY)); return Array.isArray(v) ? v.filter(Number.isInteger).slice(0, COMPARE_MAX) : []; }
-  catch { return cmpMemory; }
-};
-const cmpWrite = (ids) => {
-  cmpMemory = ids;
-  try { localStorage.setItem(CMP_KEY, JSON.stringify(ids)); } catch { /* storage blocked: memory only */ }
-  window.dispatchEvent(new CustomEvent('compare:change', { detail: ids }));
-};
-const compare = {
-  list: cmpRead,
-  has: (id) => cmpRead().includes(id),
-  // Returns false when the list is full.
-  add(id) { const ids = cmpRead(); if (ids.includes(id)) return true; if (ids.length >= COMPARE_MAX) return false; cmpWrite([...ids, id]); return true; },
-  remove(id) { cmpWrite(cmpRead().filter(x => x !== id)); },
-  toggle(id) { return this.has(id) ? (this.remove(id), true) : this.add(id); },
-  clear() { cmpWrite([]); },
-  subscribe(fn) {
-    window.addEventListener('compare:change', fn);
-    // other tabs / pages
-    window.addEventListener('storage', e => { if (e.key === CMP_KEY) fn(); });
-  },
-};
-
-// Boxy checkbox-style toggle on cards. layout.js keeps aria-pressed / label in sync.
-function compareCheck(p) {
-  const on = compare.has(p.id);
-  return `<button type="button" class="cmpcheck ${on ? 'is-on' : ''}" data-compare="${p.id}" aria-pressed="${on}" aria-label="Compare ${esc(p.title)}">
-    <i class="cmpcheck__box">${icon('check')}</i><span>Compare</span></button>`;
-}
-// Outlined toggle for the quick view and the product buy box.
-function compareButton(p, cls = '') {
-  const on = compare.has(p.id);
-  return `<button type="button" class="btn btn--line cmpbtn ${cls} ${on ? 'is-on' : ''}" data-compare="${p.id}" aria-pressed="${on}">${icon(on ? 'check' : 'compare')}<span data-compare-label>${on ? 'In compare' : 'Compare'}</span></button>`;
-}
-
-// Horizontal scroll row with arrows, used for related / recently viewed.
-function rail(id, title, products, opts = {}) {
-  if (!products.length) return '';
-  return `<section class="wrap block">
-    <div class="block__head"><h2>${title}</h2>
-      <div class="block__arrows">
-        <button class="rbtn" type="button" data-scroll="#${id}" data-dir="-1" aria-label="Scroll left">${icon('left')}</button>
-        <button class="rbtn" type="button" data-scroll="#${id}" data-dir="1" aria-label="Scroll right">${icon('right')}</button>
-      </div></div>
-    <div class="rail" id="${id}">${products.map(p => card(p, opts)).join('')}</div>
-  </section>`;
-}
 
 function toast(html) {
   let el = $('#toast');
@@ -143,5 +106,5 @@ function toast(html) {
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove('is-on'), 3200);
 }
-return { $, $$, icon, productUrl, shopUrl, canBuy, badge, stock, addButton, stepper, card, sk, skCard, skCards, skPromo, COMPARE_MAX, compare, compareCheck, compareButton, rail, toast };
+return { $, $$, icon, productUrl, shopUrl, canBuy, TINTS, badge, tag, price, stock, stockLine, addButton, stepper, card, sk, skText, skCard, skCards, skPromo, toast };
 });
