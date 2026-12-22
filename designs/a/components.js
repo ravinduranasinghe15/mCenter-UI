@@ -106,5 +106,15 @@ function toast(html) {
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove('is-on'), 3200);
 }
-return { $, $$, icon, productUrl, shopUrl, canBuy, TINTS, badge, tag, price, stock, stockLine, addButton, stepper, card, sk, skText, skCard, skCards, skPromo, toast };
+// Brand mark: the shop has no logo files, so each brand gets a lettered tile in a steady colour
+// (same brand, same colour). Swap this one function for real <img> logos when mCentre supplies them.
+const MARKS = ['#1d4ed8', '#0e7490', '#7c3aed', '#be123c', '#b45309', '#047857', '#4338ca', '#a21caf'];
+const brandMark = (name) => {
+  let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const letters = name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean);
+  const ini = (letters.length > 1 ? letters[0][0] + letters[1][0] : (letters[0] || '?').slice(0, 2)).toUpperCase();
+  return `<span class="bmark" style="--bm:${MARKS[h % MARKS.length]}" aria-hidden="true">${esc(ini)}</span>`;
+};
+
+return { brandMark, $, $$, icon, productUrl, shopUrl, canBuy, TINTS, badge, tag, price, stock, stockLine, addButton, stepper, card, sk, skText, skCard, skCards, skPromo, toast };
 });

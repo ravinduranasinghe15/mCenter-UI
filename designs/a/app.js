@@ -3,7 +3,7 @@ __mc.main('designs/a/app.js', ["shared/store.js","shared/autoplay.js","designs/a
 const { rs, discountPct, img, esc, inCategory, buyable } = __import('shared/store.js');
 const { autoplay } = __import('shared/autoplay.js');
 const { mountLayout, CAT_ICONS } = __import('designs/a/layout.js');
-const { $, $$, icon, card, productUrl, shopUrl, stock, sk, skCards, skPromo } = __import('designs/a/components.js');
+const { brandMark, $, $$, icon, card, productUrl, shopUrl, stock, sk, skCards, skPromo } = __import('designs/a/components.js');
 
 // ---- Curated content for this landing page (product ids from data/snapshot.json) ----
 const HERO = [
@@ -97,7 +97,7 @@ $('#catRow').innerHTML = cats.map((c, i) => `<a class="cat ${i === 1 ? 'is-hot' 
 // ---- Help tiles, brands, business and installment panels (no catalogue data needed beyond brands) ----
 $('#svc').innerHTML = [['pin', 'Track your order', 'Order number and email', 'account.html#track'], ['pin', 'Find a branch', 'Addresses, hours and phone', 'branches.html'], ['chat', 'Request a quote', 'For business and bulk orders', 'help.html#quote'], ['shield', 'Warranty and returns', 'How cover works', 'help.html#warranty']]
   .map(([i, t, s, href]) => `<a class="svc__c" href="${href}"><span>${icon(i)}</span><b>${t}</b><small>${s}</small>${icon('arrow')}</a>`).join('');
-$('#brandRow').innerHTML = [...store.brands].sort((a, b) => b.count - a.count).slice(0, 14).map(b => `<a href="${shopUrl({ brand: b.slug })}">${esc(b.name)}<small>${b.count}</small></a>`).join('');
+$('#brandRow').innerHTML = [...store.brands].sort((a, b) => b.count - a.count).slice(0, 12).map(b => `<a href="${shopUrl({ brand: b.slug })}">${brandMark(b.name)}<b>${esc(b.name)}</b><small>${b.count} products</small></a>`).join('');
 $('#duo').innerHTML = `<div class="duo__b duo__b--dark"><span class="badge badge--lg">For business</span><h2>POS, photocopiers and displays for your office or shop</h2>
     <p>Get a quote for billing systems, kiosks, photocopiers and interactive displays.</p>
     <div class="duo__l"><a class="btn btn--blue" href="help.html#quote">Request a quote ${icon('arrow')}</a><a class="btn btn--white" href="shop.html?cat=pos-products">See POS products</a></div></div>

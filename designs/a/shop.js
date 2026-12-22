@@ -5,6 +5,12 @@ const { mountLayout } = __import('designs/a/layout.js');
 const { $, $$, icon, card, shopUrl, TINTS, skText, skCards } = __import('designs/a/components.js');
 const { FILTERS, specsOf, topCategory, correct, rank, searches } = __import('designs/a/features.js');
 
+// "Best selling": mCentre's own Best Seller collection first, then the usual featured order.
+// (No sales or rating numbers exist in the catalogue, so this is the only honest basis.)
+const ALL_SORTS = { ...SORTS }; Object.keys(ALL_SORTS).forEach(k => delete SORTS[k]); SORTS.featured = ALL_SORTS.featured;
+SORTS.best = { label: 'Best selling', fn: (a, b) => (b.categories.includes('best-seller') - a.categories.includes('best-seller')) || SORTS.featured.fn(a, b) };
+Object.assign(SORTS, Object.fromEntries(Object.entries(ALL_SORTS).filter(([k]) => k !== 'featured')));
+
 const PER_PAGE = 24;
 const PRICES = [[null, 10000], [10000, 50000], [50000, 150000], [150000, 300000], [300000, null]];
 const BRANDS_SHOWN = 8;

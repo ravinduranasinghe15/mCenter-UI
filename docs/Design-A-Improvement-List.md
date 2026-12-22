@@ -40,18 +40,18 @@ Legend: **Done** = working in A. **Partial** = there but weaker than C. **Open**
 9 Mega-menu for all 11 categories: Done (toner reachable with brand links).
 10 Search with typo tolerance, recent and popular searches, WhatsApp fallback: Done (dropdown and results page; arrow keys move through suggestions).
 11 Rank real products ahead of accessories (for example "lapto"): Done.
-12 Brands page A to Z: Done. Brand logos: **Open** (text only).
+12 Brands page A to Z: Done. Brand marks: Done as lettered colour tiles. Real logo files are not available; swap one function (brandMark) when mCentre supplies them.
 13 Offers hub: Done. Installments, card offers and vouchers are placeholders until the business supplies terms.
 
 ### 3. Home
 14 All 11 categories shown: Done. 15 Hero with pause and keyboard: Done (autoplay pause exists).
-16 Real trust facts: Done. 17 Tabs: Done. 18 Service row: Done. 19 Business tile: Done. 20 Installment strip and brand row: Done (text brand chips, no logos).
+16 Real trust facts: Done. 17 Tabs: Done. 18 Service row: Done. 19 Business tile: Done. 20 Installment strip and brand row: Done (brand tiles with lettered marks).
 21 Blog guides: **Open**.
 
 ### 4. Shop page
 22 Attribute filters per category, 24 filter chips and mobile drawer, 25 richer cards, 27 grid/list, 28 compare, 29 wishlist: **Done**.
 23 Toner finder by printer model: Done (derived from titles; no real compatibility data).
-26 Extra sorts "Best selling" and "Top rated": **Open**.
+26 Extra sorts: "Best selling" Done (mCentre's Best Seller collection first). "Top rated" not built: every product on the live site shows 0 ratings, so there is nothing to sort on.
 30 Branded image placeholder: **Partial**.
 
 ### 5. Product page
@@ -88,4 +88,4 @@ Installment terms, card offers, returns and warranty steps, bank-transfer hold t
 2. ~~Mobile~~ Done on 22 Dec 2026 (drawer, branch picker, sign-in). Header is two rows (116px) on phones; a sticky or collapsing header is still open (B1).
 3. **Navigation:** mega-menu and search (typo repair, relevance ranking, recent searches, WhatsApp fallback) Done on 22 Dec 2026.
 4. **Make A distinct:** product, checkout and account pages restyled (D3) Done on 22 Dec 2026 (bordered panels with blue top rule, underline tabs, blue step badges, red price). Cards tidied (D2) Done: Wish list, Compare and Quick view are icon buttons over the photo; list view repaired.
-5. **Polish:** sorts, brand logos, keyboard walk of the finder.
+5. **Polish:** sorts and brand marks Done on 22 Dec 2026; keyboard walk of the finder still open.
