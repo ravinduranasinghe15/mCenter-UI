@@ -4,7 +4,7 @@ __mc.def('designs/c/layout.js', ["shared/store.js","shared/cart.js","designs/c/f
 const { loadStore, rs, discountPct, img, esc, search } = __import('shared/store.js');
 const { cart } = __import('shared/cart.js');
 const { $, $$, icon, productUrl, shopUrl, tag, price, stepper, canBuy, toast } = __import('designs/c/components.js');
-const { wish, compare, branch, user, cookie, MAX_COMPARE } = __import('designs/c/features.js');
+const { assist, wish, compare, branch, user, cookie, MAX_COMPARE } = __import('designs/c/features.js');
 const { initFinder } = __import('designs/c/finder.js');
 const { promo, later, dist, estimate, addOns, DISTRICTS } = __import('designs/c/cartx.js');
 
@@ -331,6 +331,56 @@ function wireSearch() {
   document.addEventListener('click', e => { if (!$('#search').contains(e.target)) drop.hidden = true; });
 }
 
+
+// ---------- assistant panel ----------
+function initAssistant(st) {
+  const KEY = 'mcentre-c-asst';
+  const S = __import('shared/store.js');
+  const ctx = { products: st.products, navCats: st.navCats, brands: st.brands, S, branch };
+  document.body.insertAdjacentHTML('beforeend', `<button type="button" class="asst__btn" id="asstBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="asst">${icon('chat')}<span>Ask us</span></button>
+  <section class="asst" id="asst" role="dialog" aria-label="mCentre assistant" hidden>
+    <header class="asst__head"><div><b>mCentre assistant</b><small>Automated helper, not a person. Answers come from our catalogue.</small></div>
+      <button type="button" class="rbtn" id="asstX" aria-label="Close assistant">${icon('close')}</button></header>
+    <div class="asst__log" id="asstLog" role="log" aria-live="polite" aria-label="Conversation"></div>
+    <form class="asst__form" id="asstForm"><label class="sr" for="asstQ">Your question</label>
+      <input id="asstQ" autocomplete="off" maxlength="200" placeholder="e.g. laptop under 150k"><button type="submit" class="btn btn--blue btn--sm">Send</button></form>
+  </section>`);
+  const btn = $('#asstBtn'), box = $('#asst'), log = $('#asstLog'), input = $('#asstQ');
+  const CHIPS = ['Find a laptop', 'Printer under 50k', 'Toner for my printer', 'Track my order', 'Delivery time', 'Talk to a person'];
+  const chips = () => `<div class="asst__chips">${CHIPS.map(c => `<button type="button" class="asst__chip" data-ask="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  let msgs = [];
+  try { msgs = JSON.parse(sessionStorage.getItem(KEY)) || []; } catch { msgs = []; }
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-30))); } catch { /* storage blocked */ } };
+  const prod = (p) => `<a class="asst__p" href="${productUrl(p)}"><img loading="lazy" decoding="async" src="${img(p.image)}" alt=""><span>${esc(p.title)}</span><b>${rs(p.price)}</b></a>`;
+  const bot = (r) => `<p>${esc(r.text)}</p>${(r.products || []).map(prod).join('')}`
+    + `<div class="asst__acts">${r.link ? `<a class="btn btn--line btn--sm" href="${r.link.href}" ${r.link.href.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${esc(r.link.label)}</a>` : ''}`
+    + `${(r.links || []).map(l => `<a class="btn btn--line btn--sm" href="${l.href}">${esc(l.label)}</a>`).join('')}`
+    + `${r.handoff && !(r.link && r.link.href.includes('wa.me')) ? '' : ''}</div>${r.chips ? chips() : ''}`;
+  const draw = () => {
+    log.innerHTML = (msgs.length ? '' : `<div class="asst__m asst__m--bot"><p>Hi! Ask me about a product, a budget, delivery, branches or warranty. I will show matching products, or pass you to our team.</p>${chips()}</div>`)
+      + msgs.map(m => `<div class="asst__m asst__m--${m.from}">${m.from === 'me' ? `<p>${esc(m.html)}</p>` : m.html}</div>`).join('');
+    log.scrollTop = log.scrollHeight;
+  };
+  const ask = (text) => {
+    text = text.trim(); if (!text) return;
+    msgs.push({ from: 'me', html: text });
+    msgs.push({ from: 'bot', html: bot(assist(text, ctx)) });
+    save(); draw();
+  };
+  const open = (on) => {
+    box.hidden = !on; btn.setAttribute('aria-expanded', on); btn.hidden = on;
+    if (on) { draw(); input.focus(); } else btn.focus();
+  };
+  btn.addEventListener('click', () => open(true));
+  $('#asstX').addEventListener('click', () => open(false));
+  box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); open(false); } });
+  $('#asstForm').addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; input.focus(); });
+  log.addEventListener('click', e => { const c = e.target.closest('[data-ask]'); if (c) { ask(c.dataset.ask); input.focus(); } });
+  if (msgs.length && sessionStorage.getItem(KEY + '-open')) open(true);
+  box.addEventListener('transitionend', () => {});
+  window.addEventListener('pagehide', () => { try { sessionStorage.setItem(KEY + '-open', box.hidden ? '' : '1'); if (box.hidden) sessionStorage.removeItem(KEY + '-open'); } catch { /* ignore */ } });
+}
+
 // Progressive: everything that needs no catalogue (sheet, header, search, cart count, footer frame,
 // drawer, quick view) is drawn at once; the category menu, footer list, cart lines and the finder
 // fill in when snapshot.json arrives. Pages call `const ready = mountLayout(page)`, draw their
@@ -479,6 +529,7 @@ async function mountLayout(active) {
   $('#catMenu').innerHTML = catMenuHtml(cats);
   $('#ftShop').innerHTML = cats.slice(0, 5).map(c => `<li><a href="${shopUrl({ cat: c.slug })}">${esc(c.name)}</a></li>`).join('');
   initFinder(store);
+  initAssistant(store);
   $$('[data-finder][aria-disabled]').forEach(b => b.removeAttribute('aria-disabled'));
   renderCart(); renderWish(); renderTray(); syncCards();
   const q = $('#searchQ'); // a search typed while the catalogue loaded: show its results now

@@ -221,8 +221,83 @@ const searches = {
   clear() { set('mcentre-a-searches', []); },
 };
 
+
+// ---------- assistant engine (rule-based, answers from the catalogue; not a language model) ----------
+// reply(text, ctx) -> { text, products?: [], link?: {href,label}, links?: [], chips?: [], handoff?: true }
+// ctx = { products, navCats, brands, S: { search, inCategory, buyable, discountPct }, branch }
+const STOP = new Set('a an the i me my we you your for to of in on at is are do does can could would should want need looking look find show get buy some any with and or please have has there what which where how much cost price cheap cheapest best good new under below within less than max upto up about around good ok'.split(' '));
+const money = (s, unit) => { const n = parseFloat(String(s).replace(/,/g, '')); if (isNaN(n)) return null; const u = (unit || '').toLowerCase(); return Math.round(n * (u === 'k' ? 1e3 : u === 'm' ? 1e6 : u === 'lakh' || u === 'lakhs' ? 1e5 : 1)); };
+function parseBudget(t) {
+  let m = t.match(/(?:between|from)\s*(?:rs\.?|lkr)?\s*([\d.,]+)\s*(k|m|lakhs?)?\s*(?:and|to|-)\s*(?:rs\.?|lkr)?\s*([\d.,]+)\s*(k|m|lakhs?)?/i);
+  if (m) return { min: money(m[1], m[2] || m[4]), max: money(m[3], m[4]) };
+  m = t.match(/(?:under|below|less than|within|max(?:imum)?|up to|upto|budget(?: is| of)?|<)\s*(?:rs\.?|lkr)?\s*([\d.,]+)\s*(k|m|lakhs?)?/i);
+  if (m) return { min: null, max: money(m[1], m[2]) };
+  m = t.match(/(?:rs\.?|lkr)\s*([\d.,]+)\s*(k|m|lakhs?)?/i) || t.match(/\b([\d.,]{2,})\s*(k|lakhs?)\b/i);
+  if (m) return { min: null, max: money(m[1], m[2]) };
+  return { min: null, max: null };
+}
+const rx = (t, re) => re.test(t);
+function assist(raw, ctx) {
+  const t = raw.toLowerCase().trim();
+  const { products, navCats, brands, S, branch } = ctx;
+  const WA = (q) => `https://wa.me/94762515921?text=${encodeURIComponent(`Hi mCentre, ${q}`)}`;
+  const human = { handoff: true, link: { href: WA(`I need help with: "${raw.slice(0, 160)}"`), label: 'Continue on WhatsApp' } };
+  if (!t) return { text: 'Type what you are looking for, for example "laptop under 150k".' };
+  if (rx(t, /^(hi|hello|hey|good (morning|afternoon|evening)|ayubowan)\b/) && t.length < 25) return { text: 'Hello! I can help you find a product, check delivery, branches or warranty, or hand you to our team.', chips: true };
+  if (rx(t, /^(thanks|thank you|thx|ok thanks|great)\b/)) return { text: 'You are welcome. Anything else I can look up?', chips: true };
+  if (rx(t, /\b(human|person|agent|someone|staff|sales team|call me|speak to|talk to|whatsapp)\b/)) return { text: 'Our sales team can help directly. Call 011 470 0210 or continue on WhatsApp.', ...human, links: [{ href: 'tel:0114700210', label: 'Call 011 470 0210' }] };
+  if (rx(t, /\b(track|tracking|where is my order|order status|my order)\b/)) return { text: 'You can track an order with your order number and email.', link: { href: 'account.html#track', label: 'Track an order' } };
+  if (rx(t, /\b(branch|branches|store|showroom|pick ?up|collect|location|address|open|hours|near)\b/) && !rx(t, /\b(laptop|printer|monitor|toner|ink)\b/)) {
+    const cur = branch && branch.current && branch.current();
+    return { text: `We have 10 branches, with free pickup usually ready in 1 to 2 days.${cur ? ` Your chosen branch is ${cur.name}.` : ''}`, link: { href: 'branches.html', label: 'See branches and hours' } };
+  }
+  if (rx(t, /\b(deliver|delivery|shipping|ship|courier|how long)\b/)) return { text: 'We deliver island-wide in 2 to 6 working days. The delivery charge starts from Rs. 125 and the final charge depends on weight and district. Free pickup is available at our branches.', link: { href: 'help.html#delivery', label: 'Delivery details' } };
+  if (rx(t, /\b(return|refund|exchange|replace|money back)\b/)) return { text: 'Return and refund terms are still to be confirmed by mCentre, so I cannot quote them yet. Our team can tell you today.', link: { href: 'help.html#returns', label: 'Returns page' }, ...human };
+  if (rx(t, /\b(warranty|guarantee|repair|service cent)/)) return { text: 'Every product carries the manufacturer warranty. The steps for making a claim are to be confirmed by mCentre.', link: { href: 'help.html#warranty', label: 'Warranty page' } };
+  if (rx(t, /\b(pay|payment|card|visa|master|amex|bank transfer|cash on delivery|cod|install?ment|koko|credit)\b/)) return { text: 'Planned payment methods are credit or debit card, bank transfer and cash on delivery. Installment plans, card offers and limits are to be confirmed by mCentre.', link: { href: 'help.html#faq', label: 'Payment FAQ' } };
+  if (rx(t, /\b(vat|invoice|receipt)\b/)) return { text: 'You can ask for a company or VAT invoice at checkout. How VAT is shown is to be confirmed by mCentre.' };
+  if (rx(t, /\b(quote|bulk|corporate|business|company|tender)\b/)) return { text: 'For business orders you can ask for a quote and our team will reply.', link: { href: 'help.html#quote', label: 'Request a quote' } };
+  if (rx(t, /\b(compare|comparison)\b/) && !rx(t, /\b(laptop|printer|monitor)\b/)) return { text: 'Add up to 4 products with the compare icon on any product card, then open the compare page.', link: { href: 'compare.html', label: 'Open compare' } };
+  if (rx(t, /\b(toner|ink|cartridge)s?\b/) && rx(t, /\b(for|my|fit|compatible|model)\b/)) return { text: 'Tell the finder your printer brand and model and it lists the toner or ink that fits.', link: { href: 'toner.html', label: 'Find ink or toner' } };
+
+  // ---- product search ----
+  const { min, max } = parseBudget(t);
+  const words = t.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && !STOP.has(w) && !/^\d/.test(w) && !/^(k|lakh|lakhs|rs|lkr)$/.test(w));
+  const catHit = navCats.find(c => { const n = c.name.toLowerCase(); return words.some(w => w.length > 2 && (n.includes(w) || (w.length > 3 && w.startsWith(n.slice(0, Math.max(4, n.length - 2)))))); })
+    || (rx(t, /\b(tv|tvs|television)\b/) ? navCats.find(c => c.slug === 'televisions') : null)
+    || (rx(t, /\b(ac|aircon|air con)\b/) ? navCats.find(c => c.slug === 'air-conditioners') : null)
+    || (rx(t, /\b(pos|bill printer|barcode|receipt)\b/) ? navCats.find(c => c.slug === 'pos-products') : null);
+  const brandHit = brands.filter(b => words.includes(b.name.toLowerCase()) || words.includes(b.slug));
+  const rest = words.filter(w => !brandHit.some(b => b.name.toLowerCase() === w || b.slug === w) && !(catHit && catHit.name.toLowerCase().includes(w)));
+  let pool = catHit ? S.inCategory(products, catHit.slug) : products;
+  if (brandHit.length) pool = pool.filter(p => p.brands.some(b => brandHit.some(h => h.slug === b)));
+  let terms = rest.slice();
+  let hits = S.buyable(pool);
+  const apply = (ts) => hits.filter(p => { const h = (p.title + ' ' + p.type).toLowerCase(); return ts.every(w => h.includes(w)); });
+  let list = apply(terms);
+  while (!list.length && terms.length) { terms.pop(); list = apply(terms); }
+  if (!catHit && !brandHit.length && !terms.length) return { text: 'I could not tell what you are looking for. Try a product, a brand or a budget, or ask our team.', chips: true, ...human };
+  if (!catHit && !brandHit.length && !list.length) return { text: `I could not find "${raw.slice(0, 60)}". Check the spelling, or ask our team.`, chips: true, ...human };
+  let inBudget = list.filter(p => (min == null || p.price >= min) && (max == null || p.price <= max));
+  const budgetMiss = (min != null || max != null) && !inBudget.length && list.length;
+  if (!budgetMiss) list = inBudget;
+  list = [...list].sort(budgetMiss ? (a, b) => a.price - b.price : max != null ? (a, b) => b.price - a.price : (a, b) => S.discountPct(b) - S.discountPct(a) || b.id - a.id);
+  const q = new URLSearchParams();
+  if (catHit) q.set('cat', catHit.slug);
+  if (brandHit.length) q.set('brand', brandHit.map(b => b.slug).join(','));
+  if (terms.length && !(catHit && terms.every(w => /^(tv|tvs|ac|ups)$/.test(w)))) q.set('q', terms.join(' '));
+  if (!budgetMiss && min != null) q.set('min', min);
+  if (!budgetMiss && max != null) q.set('max', max);
+  const label = [brandHit.map(b => b.name).join(' / '), catHit ? catHit.name.toLowerCase() : terms.join(' ')].filter(Boolean).join(' ');
+  const price = (n) => 'Rs. ' + n.toLocaleString('en-US');
+  const range = min != null && max != null ? ` between ${price(min)} and ${price(max)}` : max != null ? ` under ${price(max)}` : min != null ? ` from ${price(min)}` : '';
+  if (!list.length) return { text: `I found no in-stock ${label}${range}.`, link: { href: 'shop.html' + (q.toString() ? '?' + q : ''), label: 'Browse the range' }, ...human };
+  const note = budgetMiss ? ` Nothing is priced${range}; the cheapest start at ${price(list[0].price)}.` : '';
+  return { text: `${list.length === 1 ? 'Here is 1' : `Here are ${Math.min(3, list.length)} of ${list.length}`} in-stock ${label}${range}.${note}`, products: list.slice(0, 3), link: { href: 'shop.html?' + q, label: `See all ${list.length}` } };
+}
+
 const memo = new WeakMap();
 const specsOf = (p) => { if (!memo.has(p)) memo.set(p, specs(p)); return memo.get(p); };
 
-return { wish, compare, MAX_COMPARE, branch, user, cookie, correct, rank, searches, FILTERS, specsOf, cardFacts, topCategory: top };
+return { assist, wish, compare, MAX_COMPARE, branch, user, cookie, correct, rank, searches, FILTERS, specsOf, cardFacts, topCategory: top };
 });
