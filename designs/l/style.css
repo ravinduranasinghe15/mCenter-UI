@@ -2399,3 +2399,51 @@ button, input, select, textarea { font-family: inherit; }
 .drawer .line__title { font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .drawer .line__row { margin-top: 6px; }
 .drawer .line__later { margin-top: 2px; font-size: 12.5px; }
+
+/* ================= L identity: product, checkout, account =================
+   Marketplace look: black title bars, red active states, square corners, uppercase labels. */
+.btn, .pbtn, .buy .btn, .buy--pd .btn { border-radius: 0; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; }
+.btn--line, .btn--white { border-color: var(--ink); color: var(--ink); background: var(--surface); }
+.btn--line:hover, .btn--white:hover { background: var(--barx); color: #fff; border-color: var(--barx); }
+.pinfo .kicker { color: var(--red-t); letter-spacing: .12em; }
+.pinfo h1 { text-transform: none; letter-spacing: -.01em; }
+.pinfo__price { border-block: 2px solid var(--barx); }
+.pd .gallery__main, .gallery__thumbs button, .thumbs button { border-radius: 0; }
+
+/* panels: square, thin border, black rule on top, uppercase heading with a red square marker */
+.keyf, .instal, .perks, .dlv, .notify, .quote, .cbox, .acc__card, .osum, .acc__side, .invoice, .done__head, .acc__order, .acc__addr, .trust, .bundle__it, .ptabs__pane { border-radius: 0; box-shadow: none; }
+.keyf, .cbox, .acc__card, .osum, .acc__side { border-top: 3px solid var(--barx); }
+.instal { border-left: 3px solid var(--red); }
+.keyf h2, .cbox h2, .acc__card h2, .osum h2, .acc__side h2, .acc h2 { display: flex; align-items: center; gap: 10px; font-size: 13.5px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--ink); }
+.keyf h2::before, .osum h2::before, .acc__card h2::before, .acc__side h2::before { content: ''; width: 8px; height: 8px; background: var(--red); flex: none; }
+.cbox h2 span { border-radius: 0; background: var(--barx); color: #fff; }
+.sec--pd h2, .ptabs h2, .revs h2 { padding-left: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; }
+.sec--pd h2::before, .ptabs h2::before, .revs h2::before { position: static; width: 9px; height: 9px; border-radius: 0; background: var(--red); flex: none; }
+
+/* tab strips look like L's black nav bar */
+.ptabs__head, .acc__tabs { background: var(--barx); border: 0; gap: 0; }
+.ptabs__head button, .acc__tabs button { height: 46px; padding: 0 22px; border: 0; border-radius: 0; margin: 0; background: none; color: rgba(255, 255, 255, .82); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.ptabs__head button:hover, .acc__tabs button:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+.ptabs__head button.is-on, .acc__tabs button.is-on, .acc__tabs button[aria-selected="true"] { background: var(--red); color: #fff; border: 0; }
+.ptabs__head button.is-on .ptabs__n { background: rgba(255, 255, 255, .22); color: #fff; }
+.ptabs__n { border-radius: 0; }
+.ptabs__pane { border-top: 1px solid var(--line); }
+
+/* page title band (checkout steps page, account): black bar with a red rule */
+.phead:not(.phead--slim):not(.phead--steps) { background: var(--barx); color: #fff; border: 0; border-bottom: 3px solid var(--red); border-radius: 0; padding: 18px 24px 20px; }
+.phead:not(.phead--slim):not(.phead--steps) h1 { color: #fff; text-transform: uppercase; letter-spacing: .03em; font-size: 24px; }
+.phead:not(.phead--slim):not(.phead--steps) .phead__lead, .phead:not(.phead--slim):not(.phead--steps) p { color: rgba(255, 255, 255, .78); }
+.phead:not(.phead--slim):not(.phead--steps) a, .phead:not(.phead--slim):not(.phead--steps) .crumbs { color: rgba(255, 255, 255, .78); }
+
+/* checkout steps: a black bar of square numbered steps */
+.steps { background: var(--barx); padding: 0; gap: 0; }
+.steps li { border: 0; border-radius: 0; background: none; color: rgba(255, 255, 255, .7); text-transform: uppercase; letter-spacing: .05em; font-size: 12.5px; padding: 13px 18px; }
+.steps li span { border-radius: 0; background: rgba(255, 255, 255, .16); color: #fff; }
+.steps li.is-on { background: var(--red); color: #fff; border: 0; }
+.steps li.is-on span { background: #fff; color: var(--red); }
+.steps li.is-done { color: #fff; }
+.steps li.is-done span { background: var(--red); color: #fff; }
+
+.afld input, .afld select, .field input, .field select, .field textarea, .choices .radio, .choices label { border-radius: 0; }
+.sum__total, .osum .sum__total b { color: var(--red-t); }
+.trust { border-style: dashed; }

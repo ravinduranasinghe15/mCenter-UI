@@ -2,7 +2,7 @@
 
 Date: 22 Dec 2026
 Based on: `Design-Comparison-C-A-L.md` (section 5.3 and 10), `Design-C-Improvement-List.md`, `Design-A-Improvement-List.md`.
-Status: Round 1 (foundation) done on 22 Dec 2026. Nothing is committed yet.
+Status: Round 1 (foundation) committed on 22 Dec 2026. Page identity done, not yet committed.
 
 Legend: **Done** = working in L. **Partial** = there but needs polish. **Open** = not built.
 
@@ -28,7 +28,7 @@ L started as a 4-page template (home, shop, product, checkout) with its own smal
 | "Find a Store" only jumped to the footer | Done | Real branches page and branch picker. |
 | "My Account" was a placeholder | Done | Sign-in and account page (demo only). |
 | Only 4 pages | Done | 13 pages: added account, branches, brands, compare, help, legal, offers, toner, 404. |
-| Generic look, little identity | **Open** | Needs a distinct L look on product, checkout and account pages (as done for A). |
+| Generic look, little identity | Done | Product, checkout and account pages now have L's own look (22 Dec 2026): black tab and step bars with red active states, black page title band with a red rule, square panels with a black top rule, uppercase headings with a red square marker, uppercase buttons. Checked in light and dark, desktop and 375px. |
 | No promo banners beyond two | **Open** | Add campaign banners if the business has them. |
 
 ## C. Features now shared with C and A
@@ -36,7 +36,7 @@ Smart search with typo correction and recent searches, mobile menu drawer, cart 
 
 ## D. Next rounds for L
 1. Check every page at 375px, 768px and dark mode (not done yet for L).
-2. Give product, checkout and account pages their own L identity.
+2. (Done) Product, checkout and account pages have their own L identity.
 3. Home page: add the compare and wish icons to cards, check the sidebar widgets at 1024px, hero keyboard pause.
 4. Keyboard walk of the category menu and finder.
 5. Real brand logos on the home page (the images are copied, tiles not added to L's home).
