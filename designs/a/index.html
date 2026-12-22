@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mcentre.lk 403s hotlinked images that carry a foreign Referer; send none. Keep on every page. -->
+<meta name="referrer" content="no-referrer">
+<script src="../../shared/mode.js"></script>
+<title>mCentre | Laptops, Printers, Monitors &amp; IT Accessories in Sri Lanka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking the first paint (text shows in the fallback, then swaps). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
+<!-- Start the catalogue and every module at once instead of one import after another. -->
+<link rel="preload" href="../../data/snapshot.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Header, footer, cart drawer and quick view come from layout.js -->
+<main id="main">
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured">
+    <div class="hero__slides" id="heroSlides"></div>
+    <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" class="i"><use href="#i-left"/></svg></button>
+    <button class="hero__arrow hero__arrow--next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" class="i"><use href="#i-right"/></svg></button>
+    <div class="hero__ctrl">
+      <div class="hero__dots" id="heroDots" role="group" aria-label="Choose slide"></div>
+      <button class="hero__play" type="button" data-autoplay-toggle aria-pressed="false" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" class="i hero__pause-i" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" class="i hero__play-i" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+    </div>
+  </section>
+
+  <section class="wrap cats">
+    <button class="rbtn" type="button" data-scroll="#catRow" data-dir="-1" aria-label="Previous categories"><svg viewBox="0 0 24 24" class="i"><use href="#i-left"/></svg></button>
+    <div class="cats__row" id="catRow"></div>
+    <button class="rbtn rbtn--blue" type="button" data-scroll="#catRow" data-dir="1" aria-label="Next categories"><svg viewBox="0 0 24 24" class="i"><use href="#i-right"/></svg></button>
+  </section>
+
+  <section class="wrap promos" id="promos"></section>
+
+  <section class="wrap block" id="deals">
+    <div class="block__head">
+      <h2>Today's Featured Deals</h2>
+      <div class="timer"><span>End in:</span><b id="tH">00</b><i>:</i><b id="tM">00</b><i>:</i><b id="tS">00</b></div>
+      <div class="block__arrows">
+        <button class="rbtn" type="button" data-scroll="#dealRow" data-dir="-1" aria-label="Previous deals"><svg viewBox="0 0 24 24" class="i"><use href="#i-left"/></svg></button>
+        <button class="rbtn" type="button" data-scroll="#dealRow" data-dir="1" aria-label="Next deals"><svg viewBox="0 0 24 24" class="i"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="deals" id="dealRow"></div>
+  </section>
+
+  <section class="wrap banners" id="banners"></section>
+
+  <section class="wrap block">
+    <div class="block__head">
+      <h2>Trending This Week</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+    </div>
+    <div class="trend" id="trend"></div>
+  </section>
+
+  <section class="cta" id="cta"></section>
+</main>
+
+<script defer src="../../shared/loader.js"></script>
+<script defer src="../../shared/store.js"></script>
+<script defer src="../../shared/autoplay.js"></script>
+<script defer src="../../shared/cart.js"></script>
+<script defer src="components.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="app.js"></script>
+<script defer src="../../shared/theme.js"></script>
+<script defer src="../../shared/review.js"></script>
+<script defer src="../../shared/switcher.js"></script>
+</body>
+</html>

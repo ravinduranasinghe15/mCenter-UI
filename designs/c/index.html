@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mcentre.lk 403s hotlinked images that carry a foreign Referer; send none. Keep on every page. -->
+<meta name="referrer" content="no-referrer">
+<script src="../../shared/mode.js"></script>
+<title>mCentre | Laptops, Printers, Monitors &amp; IT Accessories in Sri Lanka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking the first paint (text shows in the fallback, then swaps). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"></noscript>
+<!-- Start the catalogue and every module at once instead of one import after another. -->
+<link rel="preload" href="../../data/snapshot.js" as="script">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Sheet, header, footer, cart drawer and quick view come from layout.js -->
+<main id="main">
+  <section class="hero" id="hero"></section>
+
+  <section class="sec">
+    <div class="sec__head">
+      <h2>Explore Our Categories</h2>
+      <div class="sec__tools">
+        <button class="rbtn" type="button" data-scroll="#bento" data-dir="-1" aria-label="Previous categories"><svg viewBox="0 0 24 24" class="ic"><use href="#b-left"/></svg></button>
+        <button class="rbtn" type="button" data-scroll="#bento" data-dir="1" aria-label="Next categories"><svg viewBox="0 0 24 24" class="ic"><use href="#b-right"/></svg></button>
+        <a class="more" href="shop.html">View all <svg viewBox="0 0 24 24" class="ic"><use href="#b-go"/></svg></a>
+      </div>
+    </div>
+    <div class="bento" id="bento"></div>
+    <div class="allcats" id="allcats" aria-label="All categories"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec__head">
+      <h2>Popular right now</h2>
+      <a class="more" id="tabMore" href="shop.html?cat=best-seller">View all <svg viewBox="0 0 24 24" class="ic"><use href="#b-go"/></svg></a>
+    </div>
+    <div class="htabs" role="tablist" aria-label="Product lists">
+      <button type="button" role="tab" id="ht-best" aria-selected="true" class="is-on" data-t="best">Best sellers</button>
+      <button type="button" role="tab" id="ht-new" aria-selected="false" data-t="new">New arrivals</button>
+      <button type="button" role="tab" id="ht-sale" aria-selected="false" data-t="sale">On sale</button>
+    </div>
+    <div class="grid" id="best" role="tabpanel" aria-labelledby="ht-best"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec__head"><h2>How can we help?</h2></div>
+    <div class="svc" id="svc"></div>
+  </section>
+
+  <section class="band" id="band"></section>
+
+  <section class="sec">
+    <div class="sec__head">
+      <h2>Biggest Discounts</h2>
+      <a class="more" href="shop.html?sale=1&amp;sort=discount">View all <svg viewBox="0 0 24 24" class="ic"><use href="#b-go"/></svg></a>
+    </div>
+    <div class="grid" id="deals"></div>
+  </section>
+
+  <section class="sec sec--brands">
+    <div class="sec__head"><h2>Shop by Brand</h2><a class="more" href="brands.html">View all brands <svg viewBox="0 0 24 24" class="ic"><use href="#b-go"/></svg></a></div>
+    <div class="brands" id="brands"></div>
+  </section>
+
+  <section class="sec">
+    <div class="duo" id="duo"></div>
+  </section>
+</main>
+
+<script defer src="../../shared/loader.js"></script>
+<script defer src="../../shared/store.js"></script>
+<script defer src="../../shared/cart.js"></script>
+<script defer src="features.js"></script>
+<script defer src="pdx.js"></script>
+<script defer src="cartx.js"></script>
+<script defer src="components.js"></script>
+<script defer src="finder.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="../../shared/autoplay.js"></script>
+<script defer src="app.js"></script>
+<script defer src="../../shared/theme.js"></script>
+<script defer src="../../shared/review.js"></script>
+<script defer src="../../shared/switcher.js"></script>
+</body>
+</html>

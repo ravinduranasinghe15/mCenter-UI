@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mcentre.lk 403s hotlinked images that carry a foreign Referer; send none. Keep on every page. -->
+<meta name="referrer" content="no-referrer">
+<script src="../../shared/mode.js"></script>
+<title>mCentre | Laptops, Printers, Monitors &amp; IT Accessories in Sri Lanka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Utility bar, header, nav bar, footer, cart drawer and quick view come from layout.js -->
+<main id="main">
+  <section class="band">
+    <div class="wrap band__in">
+      <aside class="side side--menu" id="sideMenu" aria-label="Categories"></aside>
+      <div class="hero" id="hero" aria-roledescription="carousel" aria-label="Featured">
+        <div class="hero__slides" id="heroSlides"></div>
+        <div class="hero__dots" id="heroDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap body">
+    <aside class="side side--rest" id="sideRest" aria-label="Deals"></aside>
+    <div class="content">
+      <section class="strip" id="strip" aria-label="Catalogue at a glance"></section>
+
+      <section class="block">
+        <div class="block__head">
+          <h2>Popular Products</h2>
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div class="block__arrows">
+            <button class="sq" type="button" id="popPrev" aria-label="Previous products"><svg viewBox="0 0 24 24" class="i"><use href="#i-left"/></svg></button>
+            <button class="sq" type="button" id="popNext" aria-label="Next products"><svg viewBox="0 0 24 24" class="i"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="grid" id="popular"></div>
+      </section>
+
+      <section class="banners" id="banners"></section>
+
+      <section class="block">
+        <div class="block__head">
+          <h2>Our Category</h2>
+          <div class="block__arrows">
+            <button class="sq" type="button" data-scroll="#catRow" data-dir="-1" aria-label="Previous categories"><svg viewBox="0 0 24 24" class="i"><use href="#i-left"/></svg></button>
+            <button class="sq" type="button" data-scroll="#catRow" data-dir="1" aria-label="Next categories"><svg viewBox="0 0 24 24" class="i"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+        <div class="catrow" id="catRow"></div>
+      </section>
+
+      <section class="block">
+        <div class="block__head"><h2>Best Sellers</h2><a class="more" href="shop.html?cat=best-seller">View all</a></div>
+        <div class="duo" id="bestRow"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script defer src="../../shared/loader.js"></script>
+<script defer src="../../shared/store.js"></script>
+<script defer src="../../shared/cart.js"></script>
+<script defer src="wishlist.js"></script>
+<script defer src="components.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="app.js"></script>
+<script defer src="../../shared/theme.js"></script>
+<script defer src="../../shared/review.js"></script>
+<script defer src="../../shared/switcher.js"></script>
+</body>
+</html>
