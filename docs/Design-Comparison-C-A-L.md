@@ -51,7 +51,7 @@ Key: **Yes** = present and working, **Partial** = present but limited, **No** = 
 |---|---|---|---|---|
 | Wide search with live suggestions | Yes | Yes | Yes | Yes |
 | Search scoped by category | No | No | Yes (dropdown) | Yes (dropdown) |
-| AI assistant | Yes ("Ask Ollie") | Yes, added 22 Dec 2026: "Ask us" chat that answers from the catalogue and hands over to WhatsApp (rule-based, not a language model), plus "Help me choose" | Same as C | No |
+| AI assistant | Yes ("Ask Ollie") | Yes, added 22 Dec 2026: "Ask us" chat that answers from the catalogue and hands over to WhatsApp (rule-based, not a language model), plus "Help me choose" | Same as C | Same as C (added 22 Dec 2026), plus "Help me choose" |
 | Top utility bar (store, tracking, currency) | No (strip below header) | No | Yes (Find a Store, Order Tracking, LKR/English) | Yes (island-wide delivery, LKR/English, Find a Store) |
 | Store / location / shopping-method drawer | Yes | No | No | No |
 | Login / account | Yes | Button only (dead link) | No account icon | Icon only (dead link) |
