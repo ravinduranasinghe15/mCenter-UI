@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="30px" height="30px" viewBox="0 0 30 30" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 58 (84663) - https://sketch.com -->
+    <title>Facebook</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Facebook" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <circle id="Oval" fill="#4460A0" cx="15" cy="15" r="15"></circle>
+        <g id="023-facebook" transform="translate(10.000000, 6.000000)" fill="#FFFFFF" fill-rule="nonzero">
+            <path d="M7.43048466,3.0041959 L9.082227,3.0041959 L9.082227,0.127405046 C8.79726187,0.0882034932 7.81722305,0 6.67585478,0 C4.29436046,0 2.66297277,1.49795163 2.66297277,4.25110682 L2.66297277,6.78488409 L0.034961,6.78488409 L0.034961,10.0009192 L2.66297277,10.0009192 L2.66297277,18.0930242 L5.88503884,18.0930242 L5.88503884,10.001673 L8.40675409,10.001673 L8.80706226,6.78563797 L5.88428496,6.78563797 L5.88428496,4.56999637 C5.88503884,3.64046725 6.13532568,3.0041959 7.43048466,3.0041959 L7.43048466,3.0041959 Z" id="Path"></path>
+        </g>
+    </g>
+</svg>

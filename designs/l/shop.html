@@ -9,41 +9,41 @@
 <title>Shop | mCentre</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Fonts load without blocking the first paint (text shows in the fallback, then swaps). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"></noscript>
+<!-- Start the catalogue and every module at once instead of one import after another. -->
+<link rel="preload" href="../../data/snapshot.js" as="script">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- Utility bar, header, nav bar, footer, cart drawer and quick view come from layout.js -->
+<!-- Sheet, header, footer, cart drawer and quick view come from layout.js -->
 <main id="main">
-  <div class="pagehead">
-    <div class="wrap">
-      <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
-      <h1 id="title">Shop</h1>
-      <div class="subcats" id="subcats"></div>
-    </div>
+  <div class="phead">
+    <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+    <h1 id="title">Shop</h1>
+    <div class="subcats" id="subcats"></div>
   </div>
 
-  <div class="wrap shop">
+  <div class="shop">
     <aside class="filters" id="filters" aria-label="Filters">
-      <div class="filters__head"><h2>Filters</h2><button type="button" class="iconbtn" id="filtersClose" aria-label="Close filters"><svg viewBox="0 0 24 24" class="i"><use href="#i-close"/></svg></button></div>
+      <div class="filters__head"><h2>Filters</h2><button type="button" class="rbtn" id="filtersClose" aria-label="Close filters"><svg viewBox="0 0 24 24" class="ic"><use href="#b-close"/></svg></button></div>
       <div id="filterBody"></div>
-      <div class="filters__foot"><button type="button" class="btn btn--line" data-clear>Clear all</button><button type="button" class="btn" id="filtersDone">Show results</button></div>
+      <div class="filters__foot"><button type="button" class="btn btn--line" data-clear>Clear all</button><button type="button" class="btn btn--blue" id="filtersDone">Show results</button></div>
     </aside>
 
     <section class="results" aria-labelledby="title">
       <div id="collection"></div>
       <div class="toolbar">
-        <button type="button" class="btn btn--line btn--sm toolbar__filters" id="filtersOpen"><svg viewBox="0 0 24 24" class="i"><use href="#i-filter"/></svg>Filters <span id="filterCount"></span></button>
+        <button type="button" class="chip toolbar__filters" id="filtersOpen"><svg viewBox="0 0 24 24" class="ic"><use href="#b-filter"/></svg>Filters <span id="filterCount"></span></button>
         <p class="toolbar__count" id="showing" aria-live="polite"></p>
+        <button type="button" class="chip toolbar__finder" data-finder="shop"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><use href="#b-compass"/></svg>Help me choose</button>
+        <div class="vtog" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-label="Grid view"><svg viewBox="0 0 24 24" class="ic"><use href="#b-grid"/></svg></button><button type="button" data-view="list" aria-label="List view"><svg viewBox="0 0 24 24" class="ic"><use href="#b-list"/></svg></button></div>
         <label class="sort">Sort by <select id="sort"></select></label>
-        <div class="viewtoggle" role="group" aria-label="Layout">
-          <button type="button" data-view="grid" aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 24 24" class="i"><use href="#i-grid"/></svg></button>
-          <button type="button" data-view="list" aria-label="List view" aria-pressed="false"><svg viewBox="0 0 24 24" class="i"><use href="#i-list"/></svg></button>
-        </div>
       </div>
-      <div class="chips" id="chips"></div>
-      <div class="grid grid--grid" id="grid"></div>
-      <nav class="pager" id="pager" aria-label="Pagination"></nav>
+      <div class="fchips" id="chips"></div>
+      <div class="grid grid--shop" id="grid"></div>
+      <nav class="pager" id="pager" aria-label="Pages"></nav>
     </section>
   </div>
 </main>
@@ -51,8 +51,11 @@
 <script defer src="../../shared/loader.js"></script>
 <script defer src="../../shared/store.js"></script>
 <script defer src="../../shared/cart.js"></script>
-<script defer src="wishlist.js"></script>
+<script defer src="features.js"></script>
+<script defer src="pdx.js"></script>
+<script defer src="cartx.js"></script>
 <script defer src="components.js"></script>
+<script defer src="finder.js"></script>
 <script defer src="layout.js"></script>
 <script defer src="shop.js"></script>
 <script defer src="../../shared/theme.js"></script>

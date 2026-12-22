@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- mcentre.lk 403s hotlinked images that carry a foreign Referer; send none. Keep on every page. -->
+<meta name="referrer" content="no-referrer">
+<script src="../../shared/mode.js"></script>
+<title>Offers and deals | mCentre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Fonts load without blocking the first paint (text shows in the fallback, then swaps). -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"></noscript>
+<!-- Start the catalogue and every module at once instead of one import after another. -->
+<link rel="preload" href="../../data/snapshot.js" as="script">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Sheet, header, footer, cart drawer and quick view come from layout.js -->
+<main id="main"><div id="pg"></div></main>
+
+<script defer src="../../shared/loader.js"></script>
+<script defer src="../../shared/store.js"></script>
+<script defer src="../../shared/cart.js"></script>
+<script defer src="features.js"></script>
+<script defer src="pdx.js"></script>
+<script defer src="cartx.js"></script>
+<script defer src="components.js"></script>
+<script defer src="finder.js"></script>
+<script defer src="layout.js"></script>
+<script defer src="offers.js"></script>
+<script defer src="../../shared/theme.js"></script>
+<script defer src="../../shared/review.js"></script>
+<script defer src="../../shared/switcher.js"></script>
+</body>
+</html>

@@ -2,7 +2,11 @@ __mc.main('designs/l/app.js', ["shared/store.js","designs/l/layout.js","designs/
 // Design L: home page.
 const { rs, discountPct, img, esc, inCategory, buyable } = __import('shared/store.js');
 const { mountLayout, catMenu, CAT_ICONS } = __import('designs/l/layout.js');
-const { $, $$, icon, card, mini, productUrl, shopUrl } = __import('designs/l/components.js');
+const { $, $$, icon, card, productUrl, shopUrl } = __import('designs/l/components.js');
+const mini = (p) => { const pct = discountPct(p); return `<a class="mini" href="${productUrl(p)}">
+    <span class="mini__img"><img loading="lazy" src="${img(p.image)}" alt=""></span>
+    <span class="mini__txt"><span class="mini__title">${esc(p.title)}</span>
+      <span class="price"><b>${rs(p.price)}</b>${pct ? `<em>-${pct}%</em>` : ''}</span></span></a>`; };
 
 // ---- Curated content (product ids from data/snapshot.json; transparent PNGs only on tinted backgrounds) ----
 const HERO = [
@@ -91,8 +95,8 @@ $('#sideRest').addEventListener('click', e => {
 const facts = [
   ['box', products.length, 'Products', 'In the catalogue'],
   ['check', live.length, 'In stock', 'Ready to order'],
-  ['store', store.brands.length, 'Brands', 'From HP to Havit'],
-  ['tag', products.filter(p => p.price_before && p.price).length, 'On sale', 'With a lower price today'],
+  ['grid', store.brands.length, 'Brands', 'From HP to Havit'],
+  ['percent', products.filter(p => p.price_before && p.price).length, 'On sale', 'With a lower price today'],
 ];
 $('#strip').innerHTML = facts.map(([ic, n, t, s]) => `<div class="fact"><span class="fact__ico">${icon(ic)}</span><b>${n.toLocaleString('en-LK')} ${t}</b><small>${s}</small></div>`).join('');
 
@@ -107,7 +111,7 @@ function drawPopular() {
   const list = TABS[tab].list(), per = 8;
   const pages = Math.max(1, Math.ceil(list.length / per));
   page = (page + pages) % pages;
-  $('#popular').innerHTML = list.slice(page * per, page * per + per).map(card).join('');
+  $('#popular').innerHTML = list.slice(page * per, page * per + per).map(p => card(p)).join('');
   $$('#tabs button').forEach((b, i) => { b.classList.toggle('is-on', i === tab); b.setAttribute('aria-selected', i === tab); });
   $('#popPrev').disabled = $('#popNext').disabled = pages < 2;
 }
