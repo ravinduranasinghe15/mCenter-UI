@@ -64,7 +64,7 @@ Legend: **Done** = working in A. **Partial** = there but weaker than C. **Open**
 46 to 49: **Done** (demo only: nothing is sent, passwords not stored). Sunday branch hours unknown.
 
 ### 8. Quality
-50 Accessibility: Done for drawers, labels, contrast; **Open** keyboard walk of the category menu and finder.
+50 Accessibility: Done for drawers, labels, contrast; Keyboard walk of the finder Done 22 Dec 2026 (real key presses: open, Tab, Enter and Space on every step, Escape, focus returns; page behind is now inert and option groups are labelled). The category mega-menu was checked with scripted arrow keys only; a real-key pass is still open.
 51 Responsive: 375px checked on all pages; 768px and dark mode checked on all 12 pages on 22 Dec 2026 (no overflow, no broken images, contrast fixed). Real touch-device testing still open.
 52 Performance: lazy images Done; the CSS file is about 130 KB and could be trimmed.
 53 Titles and breadcrumbs: Done.
@@ -88,4 +88,4 @@ Installment terms, card offers, returns and warranty steps, bank-transfer hold t
 2. ~~Mobile~~ Done on 22 Dec 2026 (drawer, branch picker, sign-in). Header is two rows (116px) on phones; a sticky or collapsing header is still open (B1).
 3. **Navigation:** mega-menu and search (typo repair, relevance ranking, recent searches, WhatsApp fallback) Done on 22 Dec 2026.
 4. **Make A distinct:** product, checkout and account pages restyled (D3) Done on 22 Dec 2026 (bordered panels with blue top rule, underline tabs, blue step badges, red price). Cards tidied (D2) Done: Wish list, Compare and Quick view are icon buttons over the photo; list view repaired.
-5. **Polish:** sorts and brand marks Done on 22 Dec 2026; keyboard walk of the finder still open. Footer extras Done.
+5. **Polish:** sorts and brand marks Done on 22 Dec 2026; keyboard walk of the finder Done. Footer extras Done.

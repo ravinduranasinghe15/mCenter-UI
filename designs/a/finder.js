@@ -63,7 +63,7 @@ function stepCategory() {
   const tiles = store.navCats.map(c => ({ c, n: inCategory(store.products, c.slug).length })).filter(x => x.n);
   const node = store.navCats.find(c => c.slug === s.top);
   const kids = node ? node.children.map(k => ({ k, n: inCategory(store.products, k.slug).length })).filter(x => x.n) : [];
-  return `<div class="fd__tiles">${tiles.map(({ c, n }, i) => `<button type="button" class="fd__tile ${s.top === c.slug ? 'is-on' : ''}" data-key="cat-${c.slug}" data-top="${c.slug}" aria-pressed="${s.top === c.slug}">
+  return `<div class="fd__tiles" role="group" aria-label="Product categories">${tiles.map(({ c, n }, i) => `<button type="button" class="fd__tile ${s.top === c.slug ? 'is-on' : ''}" data-key="cat-${c.slug}" data-top="${c.slug}" aria-pressed="${s.top === c.slug}">
       <span class="fd__media t-${TINTS[i % TINTS.length]}"><img src="${photo(c.slug)}" alt="" loading="lazy"></span>
       <b>${esc(c.name)}</b><small>${plural(n)}</small><i class="fd__tick">${icon('check')}</i></button>`).join('')}</div>
     ${kids.length > 1 ? `<div class="fd__refine" id="fdRefine"><h3>Narrow down ${esc(node.name.toLowerCase())}</h3><div class="fd__pills">
@@ -87,8 +87,8 @@ function stepBudget() {
       <i class="switch"></i>${label}<small>${n}</small></button>`;
   };
   return `${priced.length ? `<p class="fd__note">Prices in ${esc(catName(s.cat))} run from <b>${rs(Math.min(...priced))}</b> to <b>${rs(Math.max(...priced))}</b>.</p>` : ''}
-    <div class="fd__opts">${opt('band-any', 'Any budget', null, null, anyOn)}${bs.map(([lo, hi]) => opt(`band-${lo}-${hi}`, bandLabel([lo, hi]), lo, hi, s.min === lo && s.max === hi)).join('')}</div>
-    <div class="fd__switches">${sw('stock', 'In stock only')}${sw('sale', 'On sale only')}</div>`;
+    <div class="fd__opts" role="group" aria-label="Budget">${opt('band-any', 'Any budget', null, null, anyOn)}${bs.map(([lo, hi]) => opt(`band-${lo}-${hi}`, bandLabel([lo, hi]), lo, hi, s.min === lo && s.max === hi)).join('')}</div>
+    <div class="fd__switches" role="group" aria-label="Availability">${sw('stock', 'In stock only')}${sw('sale', 'On sale only')}</div>`;
 }
 
 function stepBrand() {
@@ -97,7 +97,7 @@ function stepBrand() {
   s.brands.forEach(b => counts.has(b) || counts.set(b, 0));
   const list = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const top = applyFilters(store.products, s).slice(0, 3);
-  return `<div class="fd__pills fd__pills--lg">
+  return `<div class="fd__pills fd__pills--lg" role="group" aria-label="Brands">
       <button type="button" class="fd__pill ${s.brands.length ? '' : 'is-on'}" data-key="brand-none" data-brand="" aria-pressed="${!s.brands.length}">No preference<small>${count({ brands: [] })}</small></button>
       ${list.map(([b, n]) => { const on = s.brands.includes(b); return `<button type="button" class="fd__pill ${on ? 'is-on' : ''}" data-key="brand-${b}" data-brand="${b}" aria-pressed="${on}" ${n || on ? '' : 'disabled'}>${esc(store.brandBySlug.get(b)?.name || b)}<small>${n}</small></button>`; }).join('')}
     </div>
@@ -168,6 +168,13 @@ function onKey(e) {
 }
 
 // ---------- open / close ----------
+// While the dialog is open, the page behind it is inert: screen readers and Tab cannot reach it.
+const lock = (on) => [...document.body.children].forEach(c => {
+  if (c === el || /^(SCRIPT|STYLE|LINK)$/.test(c.tagName)) return;
+  if (on) { if (!c.inert) { c.inert = true; c.dataset.fdInert = '1'; } }
+  else if (c.dataset.fdInert) { c.inert = false; delete c.dataset.fdInert; }
+});
+
 function openFinder({ cat = '' } = {}) {
   returnTo = document.activeElement;
   s = blank();
@@ -176,6 +183,7 @@ function openFinder({ cat = '' } = {}) {
   if (!store.navCats.some(n => n.slug === s.top)) s = blank();
   step = 0;
   el.hidden = false;
+  lock(true);
   document.documentElement.classList.add('no-scroll');
   render(true);
   requestAnimationFrame(() => el.classList.add('is-open'));
@@ -184,6 +192,7 @@ function openFinder({ cat = '' } = {}) {
 function close() {
   if (el.hidden) return;
   el.classList.remove('is-open');
+  lock(false);
   document.documentElement.classList.remove('no-scroll');
   setTimeout(() => { if (!el.classList.contains('is-open')) el.hidden = true; }, 260);
   returnTo?.focus?.();
