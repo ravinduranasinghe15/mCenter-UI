@@ -246,14 +246,18 @@ function renderCart() {
         ${price(p)}
         <div class="line__row">${stepper(qty, p.id)}<button type="button" class="line__rm" data-remove="${p.id}" aria-label="Remove ${esc(p.title)}">${icon('trash')}</button></div>
         <button type="button" class="line__later" data-later="${p.id}">Save for later</button>
-      </div></div>`).join('') + addOnsBlock(lines) + laterBlock()
+      </div></div>`).join('') + addOnsBlock(lines) + cartTools(t) + laterBlock()
     : `<div class="empty"><span>${icon('basket')}</span><h3>Your cart is empty</h3><p>Browse the catalogue and add something you like.</p><a class="btn btn--blue" href="shop.html">Start shopping</a></div>`;
   $('#cartFoot').innerHTML = lines.length ? cartFoot(t) : '';
   if (!lines.length && later.ids().length) $('#cartLines').insertAdjacentHTML('beforeend', laterBlock());
 }
 
 const PICKUP_MIN = 0; // pickup is free at every branch
-function cartFoot(t) {
+// The cart drawer keeps only totals and Checkout pinned at the bottom; the delivery estimate and promo
+// box scroll with the items, so several items stay visible.
+const cartFoot = (t) => { const f = cartFull(t); return f.slice(f.indexOf('<dl class="sum">')); };
+const cartTools = (t) => { const f = cartFull(t); return `<div class="carttools">${f.slice(0, f.indexOf('<dl class="sum">'))}</div>`; };
+function cartFull(t) {
   const d = dist.get(), est = estimate(d), off = promo.discount(t.subtotal), p = promo.get();
   const ship = est ? `from ${rs(est.from)}` : 'Choose a district';
   return `

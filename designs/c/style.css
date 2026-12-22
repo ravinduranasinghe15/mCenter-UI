@@ -1574,3 +1574,21 @@ html.is-checkout .asst__btn { display: none; }
 .wafab { right: auto; left: 18px; bottom: 84px; }
 @media (max-width: 900px) { .asst__btn { bottom: 84px; right: 12px; } .wafab { left: 12px; bottom: 84px; } }
 @media (max-width: 640px) { .asst { bottom: 8px; } }
+
+/* Cart drawer: items get the room; totals and Checkout stay pinned in a compact footer */
+.drawer__foot { padding: 12px 20px 16px; gap: 6px; border-top: 1px solid var(--line); }
+.drawer__foot .sum { margin: 2px 0; }
+.drawer__foot .fnote { margin: 0; font-size: 11.5px; }
+.drawer__foot .guest { margin: 2px 0; font-size: 12px; }
+.drawer__foot .btn--lg { padding-top: 11px; padding-bottom: 11px; }
+.drawer__foot .btn--ghost { padding-top: 7px; padding-bottom: 7px; }
+.carttools { margin-top: 14px; display: grid; gap: 8px; }
+.carttools .est { margin: 0; }
+#cartLines { min-height: 0; }
+#cartFoot .btn--ghost, #cartFoot .guest { display: none; }
+/* Cart drawer lines: compact so more items fit without scrolling */
+.drawer .line { grid-template-columns: 68px 1fr; gap: 12px; padding: 11px 0; }
+.drawer .line__img { padding: 6px; }
+.drawer .line__title { font-size: 13.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.drawer .line__row { margin-top: 6px; }
+.drawer .line__later { margin-top: 2px; font-size: 12.5px; }
