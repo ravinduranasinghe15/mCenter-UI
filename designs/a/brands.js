@@ -24,7 +24,7 @@ root.innerHTML = `<div class="phead"><nav class="crumbs" aria-label="Breadcrumb"
       <label class="bnd__search"><span class="sr">Find a brand</span>${icon('search')}<input id="bq" type="search" placeholder="Find a brand" autocomplete="off"></label>
       <nav class="bnd__letters" aria-label="Jump to letter">${letters.map(l => `<a href="#L${l === '#' ? '0' : l}" data-l="${l}">${l}</a>`).join('')}</nav>
     </div>
-    <div id="bgroups">${letters.map(l => `<section class="bnd__g" id="L${l === '#' ? '0' : l}" data-g="${l}"><h2>${l}</h2><ul>${groups[l].map(b => `<li data-n="${esc(b.name.toLowerCase())}"><a href="${shopUrl({ brand: b.slug })}">${brandMark(b.name)}<span><b>${esc(b.name)}</b><small>${b.count} ${b.count === 1 ? 'product' : 'products'}</small></span></a></li>`).join('')}</ul></section>`).join('')}</div>
+    <div id="bgroups">${letters.map(l => `<section class="bnd__g" id="L${l === '#' ? '0' : l}" data-g="${l}"><h2>${l}</h2><ul>${groups[l].map(b => `<li data-n="${esc(b.name.toLowerCase())}"><a href="${shopUrl({ brand: b.slug })}">${brandMark(b.name, b.slug)}<span><b>${esc(b.name)}</b><small>${b.count} ${b.count === 1 ? 'product' : 'products'}</small></span></a></li>`).join('')}</ul></section>`).join('')}</div>
     <p class="bnd__none" id="bnone" hidden>No brand matches that. <a class="acc__link" href="shop.html">Browse all ${total} products</a> or <a class="acc__link" href="https://wa.me/94762515921" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p>
   </div>`;
 document.title = 'Brands A to Z | mCentre';

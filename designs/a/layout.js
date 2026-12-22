@@ -166,6 +166,10 @@ function footer() {
     <div><h3>Customer care</h3><ul><li><a href="account.html#track">Track your order</a></li><li><a href="branches.html">Find a branch</a></li><li><a href="toner.html">Find ink or toner</a></li><li><a href="compare.html">Compare products</a></li><li><a href="account.html">My account</a></li><li><a href="help.html#delivery">Delivery policy</a></li><li><a href="help.html#returns">Returns</a></li><li><a href="help.html#warranty">Warranty</a></li><li><a href="help.html#faq">FAQ</a></li></ul></div>
     <div><h3>Company</h3><ul><li><a href="brands.html">All brands</a></li><li><a href="offers.html">Offers</a></li><li><a href="help.html#contact">Contact us</a></li><li><a href="help.html#quote">Request a quote</a></li><li><a href="legal.html#about">About mCentre</a></li><li><a href="legal.html#terms">Terms and conditions</a></li><li><a href="legal.html#privacy">Privacy policy</a></li><li><button type="button" class="ft__link" data-cookie-settings>Cookie settings</button></li></ul></div>
   </div>
+  <div class="footer__extra"><div class="wrap footer__xin">
+    <div class="footer__pay"><b>Ways to pay</b><ul aria-label="Payment methods"><li><img src="img/ui/icon-fp-visa.png" alt="Visa" height="22"></li><li><img src="img/ui/icon-fp-master.png" alt="Mastercard" height="22"></li><li><img src="img/ui/icon-fp-amex.png" alt="American Express" height="22"></li><li><img src="img/ui/icon-fp-bank.png" alt="Bank transfer" height="22"></li><li class="txt">Cash on delivery</li></ul><small>Methods and limits to be confirmed by mCentre.</small></div>
+    <div class="footer__soc"><b>Follow us</b><ul aria-label="mCentre on social media"><li><a href="https://www.facebook.com/mcentre.lk/" target="_blank" rel="noopener"><img src="img/ui/icon-f-facebook.svg" alt="" width="24" height="24">Facebook<span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.youtube.com/channel/UCSN7qmOsN7nhtH60C2FIBbg" target="_blank" rel="noopener"><img src="img/ui/icon-f-youtub.svg" alt="" width="24" height="24">YouTube<span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://www.tiktok.com/@mcentrelk" target="_blank" rel="noopener"><img src="img/ui/icon-f-tiktok.svg" alt="" width="24" height="24">TikTok<span class="sr"> (opens in a new tab)</span></a></li><li><a href="https://twitter.com/Mcentreweb" target="_blank" rel="noopener"><img src="img/ui/icon-f-twitter.svg" alt="" width="24" height="24">X<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
+  </div></div>
   <div class="footer__bar"><div class="wrap"><span>© 2026 mCentre by Metropolitan. Design concept A, prices from a catalogue snapshot.</span></div></div>
 </footer>`;
 }
@@ -422,13 +426,26 @@ function renderAccount() {
   i.classList.toggle('is-in', !!u);
 }
 
-function renderCookie(force) {
+const CK_PREFS = 'mcentre-a-cookieprefs';
+const ckPrefs = () => { try { return JSON.parse(localStorage.getItem(CK_PREFS)) || { analytics: false, marketing: false }; } catch { return { analytics: false, marketing: false }; } };
+function renderCookie(force, choose) {
   const el = $('#cookie');
   if (cookie.get() && !force) { el.hidden = true; return; }
   el.hidden = false;
+  if (choose) {
+    const p = cookie.get() === 'all' ? { analytics: true, marketing: true } : ckPrefs();
+    el.innerHTML = `<h2>Choose your cookies</h2>
+    <div class="ckrow"><label><input type="checkbox" checked disabled> <b>Necessary</b></label><small>Keeps your cart and sign-in working. Always on.</small></div>
+    <div class="ckrow"><label><input type="checkbox" id="ckA" ${p.analytics ? 'checked' : ''}> <b>Analytics</b></label><small>Helps us see which pages are used so we can improve the store.</small></div>
+    <div class="ckrow"><label><input type="checkbox" id="ckM" ${p.marketing ? 'checked' : ''}> <b>Marketing</b></label><small>Would let us show offers that match what you looked at.</small></div>
+    <p class="ckdemo">Demo only: no cookies are set by this prototype.</p>
+    <div class="cookie__acts"><button type="button" class="btn btn--blue btn--sm" data-cookie-save>Save choices</button><button type="button" class="btn btn--line btn--sm" data-cookie-back>Back</button></div>`;
+    $('#ckA').focus();
+    return;
+  }
   el.innerHTML = `<h2>Cookies on mCentre</h2>
     <p>We use necessary cookies to run the store, such as your cart and sign-in. With your permission we would also use analytics and marketing cookies. Demo only: no cookies are set by this prototype.</p>
-    <div class="cookie__acts"><button type="button" class="btn btn--blue btn--sm" data-cookie="all">Accept all</button><button type="button" class="btn btn--line btn--sm" data-cookie="necessary">Necessary only</button></div>`;
+    <div class="cookie__acts"><button type="button" class="btn btn--blue btn--sm" data-cookie="all">Accept all</button><button type="button" class="btn btn--line btn--sm" data-cookie="necessary">Necessary only</button><button type="button" class="btn btn--line btn--sm" data-cookie-choose>Choose</button></div>`;
 }
 
 // ---------- quick view ----------
@@ -556,7 +573,10 @@ async function mountLayout(active) {
     if (pickB) { branch.choose(pickB.dataset.pickBranch); const b = branch.current(); toast(`<span class="toast__ok">${icon('check')}</span><span><b>Pickup branch set</b>${esc(b.name)}</span>`); return closeOverlay(); }
     const ck = t.closest('[data-cookie]');
     if (ck) { cookie.set(ck.dataset.cookie); return renderCookie(); }
-    if (t.closest('[data-cookie-settings]')) return renderCookie(true);
+    if (t.closest('[data-cookie-settings]')) { renderCookie(true); const b = $('#cookie button'); b?.focus(); return; }
+    if (t.closest('[data-cookie-choose]')) return renderCookie(true, true);
+    if (t.closest('[data-cookie-back]')) return renderCookie(true);
+    if (t.closest('[data-cookie-save]')) { const pr = { analytics: $('#ckA').checked, marketing: $('#ckM').checked }; try { localStorage.setItem(CK_PREFS, JSON.stringify(pr)); } catch {} cookie.set(pr.analytics && pr.marketing ? 'all' : pr.analytics || pr.marketing ? 'custom' : 'necessary'); return renderCookie(); }
     if (t.closest('[data-close]') || t.id === 'scrim' || t.id === 'qv') return closeOverlay();
     const sc = t.closest('[data-scroll]');
     if (sc) { const row = $(sc.dataset.scroll); return row.scrollBy({ left: +sc.dataset.dir * row.clientWidth * 0.7, behavior: 'smooth' }); }

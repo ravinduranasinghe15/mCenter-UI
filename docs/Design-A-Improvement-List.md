@@ -34,18 +34,18 @@ Legend: **Done** = working in A. **Partial** = there but weaker than C. **Open**
 ### 1. Global
 1 Utility bar, 2 Promise strip, 3 Branch selector, 4 Header icons with counts, 6 WhatsApp float, 7 Footer links and newsletter, 8 Cookie banner: **Done**.
 5 Mobile header with category expanders: Done.
-7 Footer: payment logos, social links and a "Choose" option in cookie settings are missing. **Partial**
+7 Footer: payment logos, social links and a "Choose" option in cookie settings: Done 22 Dec 2026 (payment badges for Visa, Mastercard, Amex and bank transfer and the four social icons are mCentre's own images from mcentre.lk, saved in designs/a/img/ui; the payment line is still marked to be confirmed; social links are mCentre's real Facebook, YouTube, TikTok and X pages; cookie banner has a Choose view with analytics and marketing switches).
 
 ### 2. Navigation and search
 9 Mega-menu for all 11 categories: Done (toner reachable with brand links).
 10 Search with typo tolerance, recent and popular searches, WhatsApp fallback: Done (dropdown and results page; arrow keys move through suggestions).
 11 Rank real products ahead of accessories (for example "lapto"): Done.
-12 Brands page A to Z: Done. Brand marks: Done as lettered colour tiles. Real logo files are not available; swap one function (brandMark) when mCentre supplies them.
+12 Brands page A to Z: Done. Brand logos: Done 22 Dec 2026. 53 of 55 brands show the logo from mCentre's own site (saved in designs/a/img/brands); 2 without a logo keep a lettered tile.
 13 Offers hub: Done. Installments, card offers and vouchers are placeholders until the business supplies terms.
 
 ### 3. Home
 14 All 11 categories shown: Done. 15 Hero with pause and keyboard: Done (autoplay pause exists).
-16 Real trust facts: Done. 17 Tabs: Done. 18 Service row: Done. 19 Business tile: Done. 20 Installment strip and brand row: Done (brand tiles with lettered marks).
+16 Real trust facts: Done. 17 Tabs: Done. 18 Service row: Done. 19 Business tile: Done. 20 Installment strip and brand row: Done (brand tiles with real logos).
 21 Blog guides: **Open**.
 
 ### 4. Shop page
@@ -88,4 +88,4 @@ Installment terms, card offers, returns and warranty steps, bank-transfer hold t
 2. ~~Mobile~~ Done on 22 Dec 2026 (drawer, branch picker, sign-in). Header is two rows (116px) on phones; a sticky or collapsing header is still open (B1).
 3. **Navigation:** mega-menu and search (typo repair, relevance ranking, recent searches, WhatsApp fallback) Done on 22 Dec 2026.
 4. **Make A distinct:** product, checkout and account pages restyled (D3) Done on 22 Dec 2026 (bordered panels with blue top rule, underline tabs, blue step badges, red price). Cards tidied (D2) Done: Wish list, Compare and Quick view are icon buttons over the photo; list view repaired.
-5. **Polish:** sorts and brand marks Done on 22 Dec 2026; keyboard walk of the finder still open.
+5. **Polish:** sorts and brand marks Done on 22 Dec 2026; keyboard walk of the finder still open. Footer extras Done.

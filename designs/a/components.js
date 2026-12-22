@@ -109,7 +109,9 @@ function toast(html) {
 // Brand mark: the shop has no logo files, so each brand gets a lettered tile in a steady colour
 // (same brand, same colour). Swap this one function for real <img> logos when mCentre supplies them.
 const MARKS = ['#1d4ed8', '#0e7490', '#7c3aed', '#be123c', '#b45309', '#047857', '#4338ca', '#a21caf'];
-const brandMark = (name) => {
+const LOGOS = {"acer":"acer.png","dell":"dell.png","hp":"hp.png","asus":"asus.png","lenovo":"lenovo.png","msi":"msi.png","viewsonic":"viewsonic.png","canon":"canon.png","samsung":"samsung.png","bixolon":"bixolon.png","epson":"epson.png","synology":"synology.png","seagate":"seagate.jpg","adata":"adata.png","tech-pro":"tech-pro.png","havit":"havit.jpg","team":"team.png","colorsit":"colorsit.png","g-tab":"g-tab.jpg","logitech":"logitech.png","kingston":"kingston.jpg","lead-ups-systems":"lead-ups-systems.jpg","bange":"bange.jpg","prolink":"prolink.png","asustor":"asustor.png","alcatroz":"alcatroz.png","sonicgear":"sonicgear.png","armaggeddon":"armaggeddon.png","baseus":"baseus.png","simplist":"simplist.png","greentel":"greentel.png","quali-print":"quali-print.png","eiboard":"eiboard.png","metroeye":"metroeye.png","okpos":"okpos.png","brio":"brio.png","double-power-europe":"double-power-europe.png","nobly":"nobly.png","vmax":"vmax.png","xprinter":"xprinter.png","mext":"mext.jpg","voltas":"voltas.png","york":"york.jpg","westaire":"westaire.png","cipe":"cipe.png","sharp":"sharp.png","kaspersky":"kaspersky.png","pramac":"pramac.png","magicbit":"magicbit.jpg","czur":"czur.jpg","copilot":"copilot.jpg","orange":"orange.png","olympia":"olympia.png","harmoniq":"harmoniq.png"};
+const brandMark = (name, slug) => {
+  if (LOGOS[slug]) return `<span class="bmark bmark--logo" aria-hidden="true"><img loading="lazy" decoding="async" src="img/brands/${LOGOS[slug]}" alt=""></span>`;
   let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const letters = name.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).filter(Boolean);
   const ini = (letters.length > 1 ? letters[0][0] + letters[1][0] : (letters[0] || '?').slice(0, 2)).toUpperCase();
