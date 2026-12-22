@@ -64,17 +64,17 @@ function card(p, { deal = false, label = '' } = {}) {
     <a class="card__title" href="${href}" title="${esc(p.title)}">${esc(p.title)}</a>
     <div class="card__media">${badge(p, label)}
       <a href="${href}" tabindex="-1" aria-hidden="true"><img loading="lazy" decoding="async" src="${img(p.image)}" alt=""></a>
-      <button class="card__qv" type="button" data-qv="${p.id}" aria-label="Quick view: ${esc(p.title)}">${icon('eye')}</button>
       ${addButton(p)}
+      <div class="card__tools">
+        <button type="button" class="ctool ${w ? 'is-on' : ''}" data-wish="${p.id}" aria-pressed="${w}" aria-label="${w ? 'Remove from wish list' : 'Add to wish list'}: ${esc(p.title)}">${icon('heart')}</button>
+        <button type="button" class="ctool ${c ? 'is-on' : ''}" data-compare="${p.id}" aria-pressed="${c}" aria-label="${c ? 'Remove from compare' : 'Add to compare'}: ${esc(p.title)}">${icon('compare')}</button>
+        <button class="card__qv" type="button" data-qv="${p.id}" aria-label="Quick view: ${esc(p.title)}">${icon('eye')}</button>
+      </div>
     </div>
     ${facts.length ? `<ul class="card__facts" aria-label="Key facts">${facts.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
     <div class="card__foot">
       <div class="card__price">${p.price_before ? `<s>${rs(p.price_before)}</s>` : '<s>&nbsp;</s>'}<b>${rs(p.price)}</b></div>
       ${stockLine(p)}
-    </div>
-    <div class="card__tools">
-      <button type="button" class="ctool ${w ? 'is-on' : ''}" data-wish="${p.id}" aria-pressed="${w}" aria-label="${w ? 'Remove from wish list' : 'Add to wish list'}: ${esc(p.title)}">${icon('heart')}<span>Wish list</span></button>
-      <button type="button" class="ctool ${c ? 'is-on' : ''}" data-compare="${p.id}" aria-pressed="${c}" aria-label="${c ? 'Remove from compare' : 'Add to compare'}: ${esc(p.title)}">${icon('compare')}<span>Compare</span></button>
     </div>
     ${deal && pct ? `<div class="card__bar"><i style="width:${Math.min(100, pct * 3)}%"></i></div><div class="card__save">You save: <b>${rs(saving(p))}</b></div>` : ''}
   </article>`;

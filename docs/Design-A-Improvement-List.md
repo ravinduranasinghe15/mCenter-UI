@@ -87,5 +87,5 @@ Installment terms, card offers, returns and warranty steps, bank-transfer hold t
 1. ~~Quick wins~~ Done on 22 Dec 2026.
 2. ~~Mobile~~ Done on 22 Dec 2026 (drawer, branch picker, sign-in). Header is two rows (116px) on phones; a sticky or collapsing header is still open (B1).
 3. **Navigation:** mega-menu and search (typo repair, relevance ranking, recent searches, WhatsApp fallback) Done on 22 Dec 2026.
-4. **Make A distinct:** product, checkout and account pages restyled (D3) Done on 22 Dec 2026 (bordered panels with blue top rule, underline tabs, blue step badges, red price). Tidy cards (D2) still open.
+4. **Make A distinct:** product, checkout and account pages restyled (D3) Done on 22 Dec 2026 (bordered panels with blue top rule, underline tabs, blue step badges, red price). Cards tidied (D2) Done: Wish list, Compare and Quick view are icon buttons over the photo; list view repaired.
 5. **Polish:** sorts, brand logos, keyboard walk of the finder.
