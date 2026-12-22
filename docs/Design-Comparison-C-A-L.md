@@ -17,6 +17,28 @@ Designs analysed: **C** (soft bento, "Help me choose"), **A** (bright, dense, pr
 | Weakest at | No grid/list toggle, no compare, dead "Sign in" | Dead links, tall 3-layer header, no mobile menu drawer | Generic look, no mega-menu panel, no promo banners |
 | Toolbar status | Shown | Shown | Parked (disabled) |
 
+**Status note, 22 Dec 2026:** the tables below record the three designs as first scanned. All three have been rebuilt since, so many cells are out of date. Design L in particular was rebuilt on the same engine as A (rounds 1 and 2), and now differs from its first scan as follows. These changes were checked in L's code and in the browser.
+
+| Item | L at first scan | L now |
+|---|---|---|
+| AI assistant | No | "Ask us" helper (rule-based) plus "Help me choose" |
+| Account | Icon only (dead link) | Account page with sign in, create account and order tracking (demo, nothing is sent) |
+| Compare | No | Yes (tick-box, tray and compare page) |
+| Guided finder | No | Yes (category, budget, brand) |
+| Category menu | Sidebar flyout | Two-pane "All Category" menu, plus the sidebar on the home page |
+| Branches | "Find a Store" jumps to footer | Branches page with a branch picker in the top bar |
+| Attribute filters (processor, RAM, screen) | No | Yes |
+| Pickup vs delivery timing on the product page | No | Yes |
+| Reviews tab, notify me, indicative instalment line | No | Yes (demo, nothing is sent; instalment figures are marked "to be confirmed") |
+| Sticky add-to-cart bar, related and recently viewed rails | No / related only | Yes |
+| Guest checkout choice | No | Yes (guest, or sign in for saved addresses) |
+| Express delivery | "Express only for Colombo" | Removed (not in mCentre's delivery policy) |
+| Extra pages | None | Offers, Brands, Help centre, Legal, Ink and toner finder, 404 |
+| Visual identity (product, checkout, account) | Generic | Own look: black tab and step bars, red active states, square panels |
+| Phone, tablet and dark mode | Not checked | All 13 pages checked at 375px and 768px in light and dark |
+
+Designs C and A have also changed a great deal (rounds 1 to 5 for C, and the A work since). Their cells in the tables below have **not** been re-checked, and the scores in the table above are the first-scan scores. Re-scoring all three designs is a separate job.
+
 **Recommendation:** use **C as the base design**, and bring in **A's compare tool and grid/list toggle** and **L's wishlist drawer**.
 
 **Re-scoped for mCentre (sections 7 to 10):** sections 3 to 6 compare the designs with Officeworks. After reviewing the current mcentre.lk site, many Officeworks features turned out to be irrelevant (print services, 2-hour delivery, membership, Business/Education stores and more). Sections 7 to 10 replace the earlier gap list with what mCentre actually needs. The main finding is that **none of the three designs has parity with the current mcentre.lk** (attribute filters, notify me, reviews, installment pricing, branch page), so those come first.
