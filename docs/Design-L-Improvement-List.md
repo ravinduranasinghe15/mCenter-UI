@@ -35,7 +35,7 @@ L started as a 4-page template (home, shop, product, checkout) with its own smal
 Smart search with typo correction and recent searches, mobile menu drawer, cart add-ons and save for later, delivery estimate by district, promo code box, cookie banner with Choose, footer payment and social icons, brand logo tiles, extra sorts (best selling), product page tabs and reviews, quote and help centre, toner finder, 404 page. Business terms that mCentre has not published are shown as "to be confirmed".
 
 ## D. Next rounds for L
-1. Check every page at 375px, 768px and dark mode (not done yet for L).
+1. (Done 22 Dec 2026) 768px and dark-mode check of all 13 pages: no sideways scroll, no broken images, text contrast tested on every visible line. Fixed: header icons and search box at tablet width, breadcrumb and counts in the black page band, active category chip, offer tiles, help menu active item, branch "Closed now" label, nav link highlight, grey text tones. Still to do: a 375px pass of every page (home and product were checked).
 2. (Done) Product, checkout and account pages have their own L identity.
 3. Home page: add the compare and wish icons to cards, check the sidebar widgets at 1024px, hero keyboard pause.
 4. Keyboard walk of the category menu and finder.
